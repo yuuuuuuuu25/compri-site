@@ -141,18 +141,34 @@ html.lp body {
   height: 68px;
   padding: 0 clamp(16px, 3.4vw, 48px);
   color: #fff;
-  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+  transition: color .35s ease;
 }
 
-.lp-nav.is-solid {
+/* 白い地とぼかしは重ねた層に持たせ、濃さで出し入れする。ロゴやボタンと同じ速さで変わる。 */
+.lp-nav::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   background: rgba(255, 255, 255, .93);
-  color: var(--ink);
   box-shadow: 0 1px 0 rgba(24, 25, 29, .08);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.lp-nav.is-solid {
+  color: var(--ink);
+}
+
+.lp-nav.is-solid::before {
+  opacity: 1;
 }
 
 .lp-logo {
+  display: grid;
   flex-shrink: 0;
 }
 
@@ -161,15 +177,18 @@ html.lp body {
   width: auto;
   height: 46px;
   margin-left: -7px;
+  grid-area: 1 / 1;
+  transition: opacity .35s ease;
 }
 
+/* 白と色つきのロゴは同じ位置に重ねて、濃さで入れ替える。 */
 .lp-logo .lp-logo__color,
 .lp-nav.is-solid .lp-logo__white {
-  display: none;
+  opacity: 0;
 }
 
 .lp-nav.is-solid .lp-logo__color {
-  display: block;
+  opacity: 1;
 }
 
 .lp-nav__links {
@@ -215,6 +234,10 @@ html.lp body {
   -webkit-touch-callout: none;
 }
 
+
+.lp .lp-nav .lp-nav__cta {
+  transition: background-color .35s ease, color .35s ease, translate .2s ease, box-shadow .2s ease;
+}
 
 .lp .lp-nav.is-solid .lp-nav__cta {
   background: var(--ink);

@@ -50,8 +50,10 @@
     background: var(--blue);
   }
 
+  /* 下の青は、白い層が出きってから外す。戻るときはすぐ敷き直す。 */
   .lp-nav.doc-nav.is-solid {
-    background: rgba(255, 255, 255, .93);
+    background: transparent;
+    transition: color .35s ease, background-color 0s linear .35s;
   }
 
   .doc-nav .lp-nav__links {
