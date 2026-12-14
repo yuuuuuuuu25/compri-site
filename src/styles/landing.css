@@ -11,8 +11,8 @@ html.lp {
   --coral: #ec8878;
   --sub: #55575e;
   --rule: #d9dee8;
-  --jp: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
-  --num: 'Barlow Semi Condensed', 'Zen Kaku Gothic New', sans-serif;
+  --jp: 'LINE Seed JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  --num: 'LINE Seed JP', sans-serif;
   background: var(--blue);
 }
 
@@ -344,7 +344,7 @@ html.lp body {
 }
 
 .lp .tag__price .num {
-  font-size: calc(var(--tw) * .37);
+  font-size: calc(var(--tw) * .31);
   font-weight: 800;
 }
 
@@ -355,12 +355,12 @@ html.lp body {
 }
 
 .lp .tag__unit .num {
-  font-size: calc(var(--tw) * .3);
+  font-size: calc(var(--tw) * .25);
   font-weight: 800;
 }
 
 .lp .tag__unit .num.is-long {
-  font-size: calc(var(--tw) * .25);
+  font-size: calc(var(--tw) * .205);
 }
 
 .tag__unit b {
@@ -662,7 +662,7 @@ html.lp body {
 }
 
 .lp .chip__text strong {
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.1;
 }
@@ -793,7 +793,7 @@ html.lp body {
 }
 
 .lp .calc__unit strong {
-  font-size: clamp(40px, 7vw, 76px);
+  font-size: clamp(32px, 5.6vw, 60px);
   font-weight: 800;
   line-height: 1;
 }
@@ -1241,6 +1241,28 @@ html.lp body {
   }
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .chip__body {
+    gap: 8px;
+    padding: 9px 12px 9px 9px;
+  }
+
+  .chip__emoji {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    font-size: 23px;
+  }
+
+  .lp .chip__text strong {
+    font-size: 19px;
+  }
+
+  .chip__text small {
+    font-size: 10px;
+  }
+}
+
 @media (max-width: 760px) {
   .lp-nav__links {
     display: none;
@@ -1343,15 +1365,33 @@ html.lp body {
   }
 
   .lp .tag__price .num {
-    font-size: calc(var(--tw) * .45);
+    font-size: calc(var(--tw) * .36);
   }
 
   .lp .tag__unit .num {
-    font-size: calc(var(--tw) * .33);
+    font-size: calc(var(--tw) * .27);
   }
 
   .lp .tag__unit .num.is-long {
-    font-size: calc(var(--tw) * .27);
+    font-size: calc(var(--tw) * .21);
+  }
+
+  /* 中央寄せでも「最安」の丸が値段に重ならないように、左へ寄せる。 */
+  .hero:not([data-state='ask']) .tag--win .tag__shop {
+    padding-right: calc(var(--tw) * .16);
+  }
+
+  /* 英語は単位の「yen」が「円」より長いので、単価を少し小さくする。 */
+  .lp[lang='en'] .tag__unit .num {
+    font-size: calc(var(--tw) * .24);
+  }
+
+  .lp[lang='en'] .tag__unit .num.is-long {
+    font-size: calc(var(--tw) * .19);
+  }
+
+  .lp[lang='en'] .tag__unit b {
+    font-size: 12px;
   }
 
   .tag__price b {
@@ -1408,8 +1448,8 @@ html.lp body {
   .chip__body {
     flex-direction: column;
     gap: 3px;
-    min-width: 92px;
-    padding: 8px 8px 6px;
+    min-width: 80px;
+    padding: 8px 6px 6px;
     border-radius: 16px;
     text-align: center;
   }
@@ -1437,11 +1477,12 @@ html.lp body {
   }
 
   .lp .chip__text strong {
-    font-size: 19px;
+    font-size: 17px;
   }
 
   .chip__text small {
-    margin-left: 2px;
+    display: block;
+    margin-left: 0;
     font-size: 8px;
   }
 
@@ -1466,7 +1507,7 @@ html.lp body {
 
   /* 単価が大きくても「円」が次の行に落ちない大きさにする。 */
   .lp .calc__unit strong {
-    font-size: 34px;
+    font-size: 28px;
   }
 }
 
