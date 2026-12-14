@@ -19,7 +19,7 @@
   }
 
   html.doc section[id] {
-    scroll-margin-top: 68px;
+    scroll-margin-top: 4.25rem;
   }
 
   /* landing.css は段落の余白を消すので、読み物の部分では戻す。 */
@@ -28,8 +28,34 @@
     margin-block: 1em;
   }
 
+  /* 本文の 1 行の長さ。英語は 1 行の字数が多くなるので狭くする。 */
+  html.doc {
+    --measure: 47.5rem;
+  }
+
+  html.doc[lang='en'] {
+    --measure: 40rem;
+  }
+
+  .doc .legal-content,
+  .doc .doc-column {
+    font-size: var(--fs-body);
+  }
+
   /* ───────── 上のメニュー ───────── */
+  /* 下層のメニューは高さが文字の大きさで変わるので、重ねずに流れの中へ置いて上に貼り付ける。 */
+  .lp-nav.doc-nav {
+    position: sticky;
+    top: 0;
+    background: var(--blue);
+  }
+
+  .lp-nav.doc-nav.is-solid {
+    background: rgba(255, 255, 255, .93);
+  }
+
   .doc-nav .lp-nav__links {
+    flex-wrap: wrap;
     gap: 4px;
   }
 
@@ -50,7 +76,6 @@
 
   /* ───────── 最初の画面 ───────── */
   .doc-top {
-    padding-top: 68px;
     background: var(--blue);
     color: #fff;
     text-align: center;
@@ -98,14 +123,14 @@
     border-radius: 999px;
     background: #fff;
     color: var(--blue);
-    font-size: 13px;
+    font-size: var(--fs-small);
     font-weight: 800;
     letter-spacing: .04em;
   }
 
   html.doc .page-header h1 {
     max-width: 960px;
-    font-size: clamp(30px, 7.4vw, 76px);
+    font-size: clamp(1.875rem, .848rem + 4.565vw, 4.5rem);
     overflow-wrap: anywhere;
   }
 
@@ -113,7 +138,7 @@
     max-width: 620px;
     margin: 24px 0 0;
     color: #fff;
-    font-size: clamp(14px, 1.6vw, 17px);
+    font-size: clamp(.875rem, .8015rem + .3261vw, 1.0625rem);
     font-weight: 700;
   }
 
@@ -127,7 +152,7 @@
     gap: 8px;
     margin: 28px 0 0;
     padding: 0 16px;
-    font-size: 12px;
+    font-size: var(--fs-caption);
     font-weight: 700;
   }
 
@@ -179,23 +204,23 @@
     border-radius: 15px;
     background: var(--blue);
     color: #fff;
-    font-size: 24px;
+    font-size: 1.5rem;
     font-weight: 800;
     line-height: 1;
   }
 
   .doc .doc-band:nth-of-type(3) .doc-no,
   .doc .legal-content > section:nth-of-type(3n + 2) .doc-no {
-    background: var(--yellow);
+    background: var(--yellow-badge);
   }
 
   .doc .doc-band:nth-of-type(4) .doc-no,
   .doc .legal-content > section:nth-of-type(3n) .doc-no {
-    background: var(--green);
+    background: var(--green-badge);
   }
 
   .doc .doc-column {
-    width: min(760px, 100%);
+    width: min(var(--measure), 100%);
     margin: 32px auto 0;
     text-align: left;
   }
@@ -229,7 +254,7 @@
     border-radius: 16px;
     background: var(--accent-soft);
     color: var(--blue);
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 800;
   }
 
@@ -240,38 +265,38 @@
 
   .doc .doc-cards small {
     color: var(--blue);
-    font-size: 11px;
+    font-size: var(--fs-caption);
     font-weight: 800;
     letter-spacing: .08em;
   }
 
   .doc .doc-cards h3 {
     margin: 8px 0 10px;
-    font-size: 18px;
+    font-size: var(--fs-l);
   }
 
   .doc .doc-cards article p {
     color: var(--sub);
-    font-size: 14px;
+    font-size: var(--fs-ui);
   }
 
   /* 最後の青い帯。長い見出しなので、トップより小さくする。 */
   .doc .doc-final h2 {
     max-width: 880px;
     margin: 0;
-    font-size: clamp(26px, 4.6vw, 52px);
+    font-size: clamp(1.625rem, .989rem + 2.826vw, 3.25rem);
   }
 
   .doc .doc-final p {
     max-width: 620px;
-    font-size: 15px;
+    font-size: var(--fs-body);
   }
 
   html.doc .doc-final .kicker {
     margin: 0 0 16px;
     /* 青の上の小さい文字なので、--gold より明るくする。 */
     color: #ffe0a3;
-    font-size: 14px;
+    font-size: .875rem;
   }
 
   .doc .doc-final .pill {
@@ -288,7 +313,7 @@
     position: relative;
     z-index: 2;
     margin: 0;
-    font-size: clamp(26px, 7.2vw, 72px);
+    font-size: clamp(1.875rem, .848rem + 4.565vw, 4.5rem);
   }
 
   /* ───────── 規約などの本文 ───────── */
@@ -314,7 +339,7 @@
     width: 100%;
     padding: 0 0 12px;
     color: var(--blue);
-    font-size: 14px;
+    font-size: .875rem;
     letter-spacing: .1em;
     text-align: center;
   }
@@ -324,18 +349,20 @@
     border: 2px solid var(--rule);
     border-radius: 999px;
     color: var(--ink);
-    font-size: 13px;
+    font-size: var(--fs-small);
     font-weight: 700;
     transition: border-color .2s ease, color .2s ease;
   }
 
-  html.doc .content-nav a:hover {
-    border-color: var(--blue);
-    color: var(--blue);
+  @media (hover: hover) {
+    html.doc .content-nav a:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
   }
 
   html.doc .legal-content > section {
-    padding: clamp(64px, 8vw, 104px) max(16px, calc((100% - 760px) / 2));
+    padding: clamp(64px, 8vw, 104px) max(16px, calc((100% - var(--measure)) / 2));
     border: 0;
   }
 
@@ -345,17 +372,17 @@
 
   html.doc .legal-content > section > h2 {
     margin: 0 0 36px;
-    font-size: clamp(24px, 3.6vw, 40px);
+    font-size: clamp(1.5rem, 1.109rem + 1.739vw, 2.5rem);
     text-align: center;
   }
 
   html.doc .legal-content h3 {
     margin: 32px 0 8px;
-    font-size: 17px;
+    font-size: var(--fs-l);
   }
 
   html.doc .legal-content > .pending-box {
-    width: min(760px, 100% - 32px);
+    width: min(var(--measure), 100% - 32px);
     margin: 0 auto 64px;
   }
 
@@ -386,7 +413,7 @@
     overflow-wrap: anywhere;
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .lp-nav.doc-nav {
       flex-wrap: wrap;
       height: auto;
@@ -401,7 +428,7 @@
       justify-content: center;
       width: 100%;
       margin-top: 4px;
-      font-size: 13px;
+      font-size: .8125rem;
     }
 
     .doc-nav .lp-nav__links a {
@@ -410,11 +437,11 @@
     }
 
     .doc-top {
-      padding-top: 104px;
+      padding-top: 12px;
     }
 
     html.doc section[id] {
-      scroll-margin-top: 100px;
+      scroll-margin-top: 6.25rem;
     }
 
     .doc .doc-cards {

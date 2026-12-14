@@ -133,21 +133,25 @@ function setupStory() {
 function setupReveal() {
   if (reducedMotion.matches) return;
   const targets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-scatter]');
+  const owners = new Map<Element, HTMLElement>();
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-in');
+        owners.get(entry.target)?.classList.add('is-in');
         observer.unobserve(entry.target);
       }
     },
     { threshold: 0.15 },
   );
   for (const target of targets) {
+    // 浮かぶ札の区画は、スマホでは最初の画面に少しのぞくので、札を置く場所で判断する。
+    const watched = target.querySelector('.scatter__stage') ?? target;
     // 最初から見えているものは、隠さない。
-    if (target.getBoundingClientRect().top < window.innerHeight) continue;
+    if (watched.getBoundingClientRect().top < window.innerHeight) continue;
     target.classList.add('is-armed');
-    observer.observe(target);
+    owners.set(watched, target);
+    observer.observe(watched);
   }
 }
 

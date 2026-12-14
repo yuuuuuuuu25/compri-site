@@ -9,7 +9,7 @@ const { lang = 'ja' } = Astro.props;
 ---
 
 {siteConfig.draft && (
-  <aside class="draft-notice" aria-label="公開状態">
+  <aside class="draft-notice" aria-label={lang === 'en' ? 'Publication status' : '公開状態'}>
     <span class="draft-notice__label">{lang === 'en' ? 'Publication draft' : '公開準備中'}</span>
     <span>{lang === 'en'
       ? 'This is not the final public version. Operator and contact details are still pending.'
