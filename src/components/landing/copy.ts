@@ -159,7 +159,7 @@ export const copy = {
     scatter: {
       title: [['Shop without'], ['second-guessing', '.']],
       lead: ['See the cheapest store for everything you buy.', 'A price book you can share with one other person.'],
-      alt: 'The Compri item list (Japanese interface), showing the cheapest store and unit price for each item.',
+      alt: 'The Compri item list, showing the cheapest store and unit price for each item.',
       best: 'best',
       chips: [
         ['🥛', 'Milk', '23.80', '100ml'],
@@ -195,17 +195,17 @@ export const copy = {
         {
           title: 'Save the price and size',
           body: 'Pick a store and enter the price and size. 1kg or 1,000g — the app converts them for you.',
-          alt: 'The price entry screen (Japanese interface).',
+          alt: 'The price entry screen.',
         },
         {
           title: 'Cheapest first',
           body: 'Open an item to see every store sorted by unit price, with the date you checked it.',
-          alt: 'The milk detail screen (Japanese interface), with two stores sorted by unit price.',
+          alt: 'The milk detail screen, with two stores sorted by unit price.',
         },
         {
           title: 'One list for two',
           body: 'Send an invitation link and your partner sees and adds to the same list. Up to two people.',
-          alt: 'The sharing screen (Japanese interface), with a button to send an invitation.',
+          alt: 'The sharing screen, with a button to send an invitation.',
         },
       ],
     },
@@ -215,12 +215,12 @@ export const copy = {
       widget: {
         title: 'Widget',
         body: 'Keep the best unit price and store for your regular items on the Home Screen.',
-        alt: 'The Compri widget on the Home Screen (Japanese interface).',
+        alt: 'The Compri widget on the Home Screen.',
       },
       scan: {
         title: 'Price tag scan',
         body: 'Take a photo of a price tag to get suggested price and size. It is read on your iPhone and never uploaded. You confirm before saving.',
-        alt: 'The screen for checking values read from a price tag photo (Japanese interface).',
+        alt: 'The screen for checking values read from a price tag photo.',
       },
     },
     trust: {
@@ -237,7 +237,7 @@ export const copy = {
       title: 'FAQ',
       items: [
         ['Which iPhones are supported?', 'iPhones running iOS 17 or later.'],
-        ['Is the app in English?', 'The app interface is currently in Japanese, and prices are in yen.'],
+        ['Is the app in English?', 'Yes. It shows English when your iPhone is set to English. Prices are in yen.'],
         ['Do I need an account?', 'No. Until you link Sign in with Apple, though, you may not be able to restore your data after changing phones or deleting the app.'],
         ['Which units can I compare?', 'g, kg, ml, L and count. Prices are shown per 100g, per 100ml or per item.'],
         ['How do two people share?', 'Send an invitation link from the sharing screen. It is valid for 7 days and can be used once.'],

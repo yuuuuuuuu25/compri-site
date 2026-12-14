@@ -55,7 +55,8 @@ try {
 
 for (const [route, html] of htmlByRoute) {
   if (!html.includes('<meta name="description"')) fail(`${route}: missing description`);
-  if (!html.includes('<link rel="canonical"')) fail(`${route}: missing canonical URL`);
+  if (route !== '/invite/' && !html.includes('<link rel="canonical"')) fail(`${route}: missing canonical URL`);
+  if (!html.includes('<meta property="og:image"')) fail(`${route}: missing share image`);
   if (route !== '/404.html' && route !== '/invite/') {
     if (!html.includes('hreflang="ja"')) fail(`${route}: missing Japanese alternate`);
     if (!html.includes('hreflang="en"')) fail(`${route}: missing English alternate`);
@@ -103,8 +104,8 @@ if (allHTML.includes('support@example')) fail('Generated site contains placehold
 
 const robots = readOptional(path.join(dist, 'robots.txt'));
 if (!robots) fail('Missing robots.txt');
-if (allHTML.includes('noindex, nofollow') && !robots.includes('Disallow: /')) {
-  fail('Draft pages are noindex but robots.txt does not disallow crawling');
+if (/^Disallow: \/$/m.test(robots)) {
+  fail('robots.txt blocks crawling, so shared links get no card (drafts rely on noindex)');
 }
 
 const sitemap = readOptional(path.join(dist, 'sitemap.xml'));

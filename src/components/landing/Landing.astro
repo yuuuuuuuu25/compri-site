@@ -4,12 +4,18 @@ import '@fontsource/line-seed-jp/400.css';
 import '@fontsource/line-seed-jp/700.css';
 import '@fontsource/line-seed-jp/800.css';
 import '@/styles/landing.css';
-import addShot from '@/assets/screens/add.png';
-import detailShot from '@/assets/screens/detail.png';
-import listShot from '@/assets/screens/list.png';
-import scanShot from '@/assets/screens/scan.png';
-import shareShot from '@/assets/screens/share.png';
-import widgetShot from '@/assets/screens/widget.png';
+import addShotEn from '@/assets/screens/en/add.png';
+import detailShotEn from '@/assets/screens/en/detail.png';
+import listShotEn from '@/assets/screens/en/list.png';
+import scanShotEn from '@/assets/screens/en/scan.png';
+import shareShotEn from '@/assets/screens/en/share.png';
+import widgetShotEn from '@/assets/screens/en/widget.png';
+import addShotJa from '@/assets/screens/add.png';
+import detailShotJa from '@/assets/screens/detail.png';
+import listShotJa from '@/assets/screens/list.png';
+import scanShotJa from '@/assets/screens/scan.png';
+import shareShotJa from '@/assets/screens/share.png';
+import widgetShotJa from '@/assets/screens/widget.png';
 import { sitePath } from '@/lib/paths';
 import { QUIZ_ROUNDS } from '@/lib/quiz-rounds.js';
 import { UNITS, compare } from '@/lib/unit-price.js';
@@ -28,6 +34,12 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const prefix = lang === 'en' ? '/en' : '';
+
+// 画面写真は、ページの言語で表示したアプリのもの。
+const [addShot, detailShot, listShot, scanShot, shareShot, widgetShot] =
+  lang === 'en'
+    ? [addShotEn, detailShotEn, listShotEn, scanShotEn, shareShotEn, widgetShotEn]
+    : [addShotJa, detailShotJa, listShotJa, scanShotJa, shareShotJa, widgetShotJa];
 
 // 計算機の初期値(米 5kg と 3kg)。JavaScriptが無くても結果が読める。
 const initial = {
