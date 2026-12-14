@@ -1,16 +1,10 @@
 // トップページの動き。どれも無くても内容は読める。
 import { compare } from '@/lib/unit-price.js';
 import { setupHangingTags } from './hanging-tags';
+import { setupSelects } from './select';
+import { setupFaq, setupNav } from './shared';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-function setupNav() {
-  const nav = document.querySelector<HTMLElement>('[data-nav]');
-  if (!nav) return;
-  const update = () => nav.classList.toggle('is-solid', window.scrollY > 24);
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-}
 
 function setupQuiz() {
   const quiz = document.querySelector<HTMLElement>('[data-quiz]');
@@ -48,7 +42,7 @@ function setupQuiz() {
     quiz.querySelector('[data-slot="after"]')?.replaceChildren(...after);
     tags.forEach((tag, i) => {
       const data = round.tags[i];
-      for (const name of ['item', 'price', 'unit', 'per']) fill(tag, name, data[name]);
+      for (const name of ['item', 'price', 'unit', 'per', 'code']) fill(tag, name, data[name]);
       tag.classList.toggle('tag--win', data.win);
       tag.classList.toggle('tag--lose', !data.win);
       tag.dataset.answer = data.win ? 'right' : 'wrong';
@@ -191,6 +185,8 @@ setupNav();
 setupQuiz();
 setupHangingTags();
 setupCalc();
+setupSelects();
 setupStory();
+setupFaq();
 setupReveal();
 setupParallax();

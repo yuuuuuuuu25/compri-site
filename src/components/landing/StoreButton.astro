@@ -7,9 +7,11 @@ interface Props {
   /** 最後の案内欄では、自分自身へのリンクにしない。 */
   final?: boolean;
   class?: string;
+  /** トップ以外から、トップの案内欄へ送るときのトップのURL。 */
+  home?: string;
 }
 
-const { lang, final = false, class: className } = Astro.props;
+const { lang, final = false, class: className, home = '' } = Astro.props;
 const t = copy[lang].cta;
 // 公開したら config の appStoreUrl に URL を入れる。
 const url: string = siteConfig.appStoreUrl;
@@ -20,5 +22,5 @@ const url: string = siteConfig.appStoreUrl;
 ) : final ? (
   <span class:list={['pill', 'pill--static', className]}>{t.soon}</span>
 ) : (
-  <a class:list={['pill', className]} href="#get">{t.soon}</a>
+  <a class:list={['pill', className]} href={`${home}#get`}>{t.soon}</a>
 )}

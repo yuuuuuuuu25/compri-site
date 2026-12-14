@@ -16,49 +16,41 @@ const faqs = [
 
 <BaseLayout lang="en" title="Support" description="Frequently asked questions, contact details, and account deletion guidance for Compri.">
   <PageHeader eyebrow="Support" title="How can we help?" lead="Answers about accounts, household sharing, image recognition, widgets, and data deletion." />
-  <div class="support-body">
-    <section>
-      <p class="eyebrow">01 / Frequently asked questions</p>
-      <div class="faq-list">
-        {faqs.map(([question, answer]) => (
-          <details><summary>{question}<span aria-hidden="true">＋</span></summary><p>{answer}</p></details>
-        ))}
-      </div>
-    </section>
-    <section class="cta-grid">
-      <article>
-        <p class="eyebrow">02 / Account deletion</p>
-        <h2>Review what gets deleted.</h2>
-        <p>The steps differ depending on your role in a shared household.</p>
-        <a href={sitePath('/en/account-deletion/')}>View deletion guide →</a>
-      </article>
-      <article>
-        <p class="eyebrow">03 / Contact</p>
-        {siteConfig.supportEmail ? (
-          <><h2>Contact support.</h2><a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></>
-        ) : (
-          <><h2>Contact details are being prepared.</h2><p>The official support email address will be added before publication.</p></>
-        )}
-      </article>
-    </section>
-  </div>
-</BaseLayout>
+  <section class="faq" aria-labelledby="faq-title">
+    <div class="section-head">
+      <h2 id="faq-title">Frequently asked questions</h2>
+    </div>
+    <div class="faq__list">
+      {faqs.map(([question, answer]) => (
+        <details><summary>{question}</summary><p>{answer}</p></details>
+      ))}
+    </div>
+  </section>
 
-<style>
-  .support-body { padding-bottom: 7rem; }
-  .support-body > section { padding: 3rem 0; border-top: 1px solid var(--line); }
-  .faq-list { max-width: 820px; margin-left: auto; }
-  details { border-top: 1px solid var(--line); }
-  details:first-child { border-top: 0; }
-  summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; cursor: pointer; font-weight: 750; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary span { display: inline-block; color: var(--accent); font-size: 1.2rem; }
-  details[open] summary span { transform: rotate(45deg); }
-  details p { margin: -.25rem 2rem 1.25rem 0; color: var(--ink-muted); }
-  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
-  .cta-grid article { min-height: 190px; display: flex; align-items: flex-start; flex-direction: column; padding: 1.5rem 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); }
-  .cta-grid h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.1rem); }
-  .cta-grid article > p:not(.eyebrow) { color: var(--ink-muted); }
-  .cta-grid a { margin-top: auto; color: var(--accent); font-weight: 800; text-decoration: none; }
-  @media (max-width: 700px) { .cta-grid { grid-template-columns: 1fr; } }
-</style>
+  <section class="doc-band doc-band--tint" aria-labelledby="delete-title">
+    <div class="section-head">
+      <p class="kicker">Account deletion</p>
+      <h2 id="delete-title">Review what gets deleted.</h2>
+      <p class="section-head__lead">The steps differ depending on your role in a shared household.</p>
+    </div>
+    <p class="doc-band__action"><a class="pill pill--large pill--ink" href={sitePath('/en/account-deletion/')}>View deletion guide</a></p>
+  </section>
+
+  <section class="final doc-final" aria-labelledby="contact-title">
+    <p class="kicker">Contact</p>
+    {siteConfig.supportEmail ? (
+      <>
+        <h2 id="contact-title">Contact support.</h2>
+        <a class="pill pill--large" href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
+      </>
+    ) : (
+      <>
+        <h2 id="contact-title">Contact details are being prepared.</h2>
+        <p>The official support email address will be added before publication.</p>
+      </>
+    )}
+    <span class="blob blob--yellow" aria-hidden="true"></span>
+    <span class="blob blob--green" aria-hidden="true"></span>
+    <span class="blob blob--coral" aria-hidden="true"></span>
+  </section>
+</BaseLayout>

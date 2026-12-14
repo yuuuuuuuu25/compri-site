@@ -15,8 +15,10 @@ import { sitePath } from '@/lib/paths';
 import { QUIZ_ROUNDS } from '@/lib/quiz-rounds.js';
 import { UNITS, compare } from '@/lib/unit-price.js';
 import Chunks from './Chunks.astro';
+import Hop from './Hop.astro';
 import Phone from './Phone.astro';
 import Phrases from './Phrases.astro';
+import SiteFooter from './SiteFooter.astro';
 import StoreButton from './StoreButton.astro';
 import { copy, type Lang } from './copy';
 
@@ -27,7 +29,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const prefix = lang === 'en' ? '/en' : '';
-const operator = siteConfig.tradeName || siteConfig.operatorName;
 
 // 計算機の初期値(米 5kg と 3kg)。JavaScriptが無くても結果が読める。
 const initial = {
@@ -86,6 +87,8 @@ const rounds = QUIZ_ROUNDS.map((round) => {
       .replace('{per}', per)
       .replace('{diff}', (quiz.diff ?? 0).toFixed(2)),
     tags: round.tags.map((tag, index) => ({
+      // 20 で始まる番号は店内用の範囲なので、実在の商品とは重ならない。
+      code: `2 ${tag.price.padStart(6, '0')} ${tag.amount.padStart(6, '0')}`,
       item: `${round.emoji} ${itemLabel} ${size(tag)}`,
       price: tag.price,
       unit: units[index].value.toFixed(2),
@@ -95,6 +98,19 @@ const rounds = QUIZ_ROUNDS.map((round) => {
   };
 });
 const first = rounds[0];
+
+// 値札の下のバーコード(飾り)。左右で少し並びを変え、両端と中央の線は長くする。
+const barcodes = [0, 1].map((side) => {
+  let x = 0;
+  const bars: { x: number; width: number; height: number }[] = [];
+  for (let i = 0; i < 46; i++) {
+    const width = [1, 1, 2, 1, 3, 1, 2][(i * 5 + side * 3 + (i % 4)) % 7];
+    const guard = i < 2 || i > 43 || i === 22 || i === 23;
+    if (i % 2 === 0) bars.push({ x, width, height: guard ? 30 : 26 });
+    x += width;
+  }
+  return { width: x, bars };
+});
 const shops = [t.hero.shopA, t.hero.shopB];
 const chipColors = ['#E3F3EE', '#FDEFD6', '#FCE6E2', '#E8ECFB', '#FDEFD6', '#E3F3EE', '#FDF3C9'];
 const storyShots = [addShot, detailShot, shareShot];
@@ -107,9 +123,9 @@ const storyShots = [addShot, detailShot, shareShot];
       <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" />
     </a>
     <nav class="lp-nav__links" aria-label={t.navLabel}>
-      <a href="#how">{t.nav.how}</a>
-      <a href="#calc">{t.nav.calc}</a>
-      <a href="#faq">{t.nav.faq}</a>
+      <a href="#how"><Hop text={t.nav.how} /></a>
+      <a href="#calc"><Hop text={t.nav.calc} /></a>
+      <a href="#faq"><Hop text={t.nav.faq} /></a>
     </nav>
     <StoreButton lang={lang} class="lp-nav__cta" />
   </header>
@@ -158,7 +174,13 @@ const storyShots = [addShot, detailShot, shareShot];
             <span class="tag__item" data-slot="item">{tag.item}</span>
             <span class="tag__front when-ask">
               <span class="tag__price"><span class="num" data-slot="price">{tag.price}</span><b>{t.hero.yen}</b></span>
-              <span class="tag__foot">{t.hero.pick}</span>
+              <span class="tag__foot">
+                <svg class="tag__bars" viewBox={`0 0 ${barcodes[index].width} 30`} preserveAspectRatio="none" aria-hidden="true">
+                  {barcodes[index].bars.map((bar) => <rect x={bar.x} width={bar.width} height={bar.height} />)}
+                </svg>
+                <span class="tag__code" data-slot="code" aria-hidden="true">{tag.code}</span>
+                <span class="visually-hidden">{t.hero.pick}</span>
+              </span>
             </span>
             <span class="tag__back when-answered">
               <span class="tag__unit"><span class:list={['num', { 'is-long': tag.unit.length > 5 }]} data-slot="unit">{tag.unit}</span><b>{t.hero.yen}</b></span>
@@ -173,8 +195,8 @@ const storyShots = [addShot, detailShot, shareShot];
         <p class="hero__hint when-ask">{t.hero.hint}</p>
         <div class="hero__actions when-answered">
           <StoreButton lang={lang} class="pill--large" />
-          <a class="hero__how" href="#how">{t.cta.how} <span aria-hidden="true">↓</span></a>
-          <button type="button" class="hero__retry" data-retry>{t.hero.retry}</button>
+          <a class="hero__how" href="#how"><Hop text={t.cta.how} /> <span class="arrow" aria-hidden="true">↓</span></a>
+          <button type="button" class="hero__retry" data-retry><span aria-hidden="true">↻</span>{t.hero.retry}</button>
         </div>
         <noscript><p class="hero__noscript">{t.hero.noscript}</p></noscript>
       </div>
@@ -235,14 +257,14 @@ const storyShots = [addShot, detailShot, shareShot];
               <span>{t.calc.amount}</span>
               <input class="num" name="amount" inputmode="decimal" autocomplete="off" value={initial[side].amount} />
             </label>
-            <label class="field">
-              <span>{t.calc.unit}</span>
-              <select name="unit">
+            <div class="field">
+              <label for={`unit-${side}`}>{t.calc.unit}</label>
+              <select id={`unit-${side}`} name="unit" data-custom>
                 {Object.keys(UNITS).map((unit) => (
                   <option value={unit} selected={unit === initial[side].unit}>{unitLabel(unit)}</option>
                 ))}
               </select>
-            </label>
+            </div>
             <p class="calc__unit">
               <strong class="num" data-value>{result[side]?.value.toFixed(2)}</strong>
               <b data-yen>{t.calc.yen}</b>
@@ -328,7 +350,7 @@ const storyShots = [addShot, detailShot, shareShot];
           </li>
         ))}
       </ul>
-      <p class="trust__link"><a href={sitePath(`${prefix}/privacy/`)}>{t.trust.link} <span aria-hidden="true">→</span></a></p>
+      <p class="trust__link"><a href={sitePath(`${prefix}/privacy/`)}><Hop text={t.trust.link} /> <span class="arrow" aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="faq" id="faq" aria-labelledby="faq-title">
@@ -343,7 +365,7 @@ const storyShots = [addShot, detailShot, shareShot];
           </details>
         ))}
       </div>
-      <p class="faq__more"><a href={sitePath(`${prefix}/support/`)}>{t.faq.more} <span aria-hidden="true">→</span></a></p>
+      <p class="faq__more"><a href={sitePath(`${prefix}/support/`)}><Hop text={t.faq.more} /> <span class="arrow" aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="final" id="get" aria-labelledby="final-title">
@@ -357,19 +379,7 @@ const storyShots = [addShot, detailShot, shareShot];
     </section>
   </main>
 
-  <footer class="lp-footer">
-    <nav aria-label={lang === 'en' ? 'Footer' : 'フッターナビゲーション'}>
-      <a href={sitePath(`${prefix}/support/`)}>{t.footer.support}</a>
-      <a href={sitePath(`${prefix}/privacy/`)}>{t.footer.privacy}</a>
-      <a href={sitePath(`${prefix}/terms/`)}>{t.footer.terms}</a>
-      <a href={sitePath(`${prefix}/account-deletion/`)}>{t.footer.deletion}</a>
-      <a href={sitePath(lang === 'en' ? '/' : '/en/')} lang={lang === 'en' ? 'ja' : 'en'}>{t.footer.lang}</a>
-    </nav>
-    <p>
-      {operator && <span>{t.footer.operator}: {operator}　</span>}
-      <span>© {new Date().getFullYear()} Compri</span>
-    </p>
-  </footer>
+  <SiteFooter lang={lang} />
 </div>
 
 <script>

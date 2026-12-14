@@ -1,0 +1,57 @@
+---
+// 下層ページの枠。上のメニュー・下部・部品はトップと同じもの(landing.css)を使う。
+import '@fontsource/line-seed-jp/400.css';
+import '@fontsource/line-seed-jp/700.css';
+import '@fontsource/line-seed-jp/800.css';
+import '@/styles/landing.css';
+import '@/styles/pages.css';
+import DraftNotice from '@/components/DraftNotice.astro';
+import Hop from '@/components/landing/Hop.astro';
+import SiteFooter from '@/components/landing/SiteFooter.astro';
+import StoreButton from '@/components/landing/StoreButton.astro';
+import { sitePath } from '@/lib/paths';
+
+interface Props {
+  lang: 'ja' | 'en';
+}
+
+const { lang } = Astro.props;
+const isEnglish = lang === 'en';
+const prefix = isEnglish ? '/en' : '';
+const home = sitePath(`${prefix}/`);
+const items = [
+  { path: '/support/', label: isEnglish ? 'Support' : 'サポート' },
+  { path: '/privacy/', label: isEnglish ? 'Privacy' : 'プライバシー' },
+  { path: '/terms/', label: isEnglish ? 'Terms' : '利用規約' },
+].map((item) => ({ href: sitePath(`${prefix}${item.path}`), label: item.label }));
+---
+
+<div class="lp">
+  <header class="lp-nav doc-nav" data-nav>
+    <a class="lp-logo" href={home}>
+      <img class="lp-logo__white" src={sitePath('/brand/logo-reverse.svg')} alt="Compri" width="135" height="46" />
+      <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" />
+    </a>
+    <nav class="lp-nav__links" aria-label={isEnglish ? 'Main navigation' : 'メインナビゲーション'}>
+      {items.map((item) => (
+        <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}><Hop text={item.label} /></a>
+      ))}
+      <a href={sitePath(isEnglish ? '/' : '/en/')} lang={isEnglish ? 'ja' : 'en'}><Hop text={isEnglish ? '日本語' : 'EN'} /></a>
+    </nav>
+    <StoreButton lang={lang} class="lp-nav__cta" home={home} />
+  </header>
+
+  <div class="doc-top">
+    <DraftNotice lang={lang} />
+  </div>
+
+  <main id="main-content" class="doc-main">
+    <slot />
+  </main>
+
+  <SiteFooter lang={lang} />
+</div>
+
+<script>
+  import '@/scripts/doc';
+</script>

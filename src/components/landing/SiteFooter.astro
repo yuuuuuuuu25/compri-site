@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '@/config/site';
+import { sitePath } from '@/lib/paths';
+import Hop from './Hop.astro';
+import { copy, type Lang } from './copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const prefix = lang === 'en' ? '/en' : '';
+const operator = siteConfig.tradeName || siteConfig.operatorName;
+---
+
+<footer class="lp-footer">
+  <nav aria-label={lang === 'en' ? 'Footer' : 'フッターナビゲーション'}>
+    <a href={sitePath(`${prefix}/support/`)}><Hop text={t.footer.support} /></a>
+    <a href={sitePath(`${prefix}/privacy/`)}><Hop text={t.footer.privacy} /></a>
+    <a href={sitePath(`${prefix}/terms/`)}><Hop text={t.footer.terms} /></a>
+    <a href={sitePath(`${prefix}/account-deletion/`)}><Hop text={t.footer.deletion} /></a>
+    <a href={sitePath(lang === 'en' ? '/' : '/en/')} lang={lang === 'en' ? 'ja' : 'en'}><Hop text={t.footer.lang} /></a>
+  </nav>
+  <p>
+    {operator && <span>{t.footer.operator}: {operator}　</span>}
+    <span>© {new Date().getFullYear()} Compri</span>
+  </p>
+</footer>

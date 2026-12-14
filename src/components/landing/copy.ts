@@ -11,10 +11,10 @@ export const copy = {
     ctaNote: 'iPhone（iOS 17以降）・登録せずに始められる',
     hero: {
       // {…} は、クイズの組(lib/quiz-rounds.js)の値に置き換える。
-      question: [['{low}', '円と', '{high}', '円、'], ['安いのはどっち？']],
-      hint: '値札をタップして、答え合わせ',
+      question: [['{low}', '円と', '{high}', '円'], ['お得なのはどっち？']],
+      hint: '値札をタップして答え合わせ',
       right: ['正解！', '{win}', '円のほう。'],
-      wrong: ['実は、', '{win}', '円のほう。'],
+      wrong: ['実は', '{win}', '円のほう。'],
       after: ['{gap}円安い{item}は、|{per}では|{diff}円高かった。', '値段と量を|記録するだけで、|Compriが|この計算をします。'],
       // 量が少ないほうが得な組で、after の 1 文目の代わりに出す。
       afterSmall: '量が少ない{item}のほうが、|{per}でも|{diff}円安かった。',
@@ -24,7 +24,7 @@ export const copy = {
       items: { milk: '牛乳', pasta: 'パスタ', eggs: 'たまご', detergent: '洗濯洗剤', kimchi: 'キムチ', tuna: 'ツナ缶', juice: 'ジュース', butter: 'バター' },
       yen: '円',
       tax: '税込',
-      pick: 'こっちが安いと思う',
+      pick: 'こっちがお得だと思う',
       best: '最安',
       noscript: '答え：100mlあたりでは、238円（1L）が23.80円、228円（900ml）が25.33円です。',
     },
@@ -46,7 +46,7 @@ export const copy = {
     calc: {
       kicker: '単価くらべ',
       title: ['手元の値段で、', 'くらべてみる。'],
-      lead: '値段と量を|入れるだけ。|入力した内容は|どこにも|送りません。',
+      lead: '※入力した内容は|どこにも|送信されません',
       a: 'お店A',
       b: 'お店B',
       price: '値段（円）',
@@ -138,7 +138,7 @@ export const copy = {
     cta: { soon: 'Coming soon to the App Store', get: 'Get it on the App Store', how: 'See how it works' },
     ctaNote: 'iPhone (iOS 17 or later) · No sign-up needed',
     hero: {
-      question: [['¥', '{low}', ' or ¥', '{high}', ':'], ['which is cheaper?']],
+      question: [['¥', '{low}', ' or ¥', '{high}', ':'], ['which is the better deal?']],
       hint: 'Tap a price tag to find out',
       right: ['Right! It’s ¥', '{win}', '.'],
       wrong: ['Actually, it’s ¥', '{win}', '.'],
@@ -172,7 +172,7 @@ export const copy = {
     calc: {
       kicker: 'Unit price calculator',
       title: ['Try it with', 'your own prices.'],
-      lead: 'Enter a price and a size. Nothing you type is sent anywhere.',
+      lead: '* Nothing you type is sent anywhere.',
       a: 'Store A',
       b: 'Store B',
       price: 'Price (yen)',

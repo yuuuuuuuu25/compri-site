@@ -1,0 +1,441 @@
+/* 下層ページ。トップ(landing.css)と同じ組み方にする。
+   青い最初の画面、中央の大きな見出し、全幅の色の帯を積み、青い下部で終わる。
+   よくある質問・最後の帯・飾りの形は、landing.css のものをそのまま使う。印刷は下の別の指定。 */
+@media screen {
+  html.doc {
+    --surface: #fff;
+    --surface-subtle: #f2f4fa;
+    --ink-muted: #45464c;
+    --line: var(--rule);
+    --line-strong: #a9adb9;
+    --accent-soft: #eef1ff;
+    --warning: #8a5400;
+    --warning-soft: #fff3dc;
+  }
+
+  html.doc body {
+    background: #fff;
+    line-height: 1.85;
+  }
+
+  html.doc section[id] {
+    scroll-margin-top: 68px;
+  }
+
+  /* landing.css は段落の余白を消すので、読み物の部分では戻す。 */
+  .doc .legal-content p,
+  .doc .doc-column p {
+    margin-block: 1em;
+  }
+
+  /* ───────── 上のメニュー ───────── */
+  .doc-nav .lp-nav__links {
+    gap: 4px;
+  }
+
+  .doc-nav .lp-nav__links a {
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+  }
+
+  .doc-nav .lp-nav__links a[aria-current] {
+    background: rgba(255, 255, 255, .18);
+  }
+
+  .doc-nav.is-solid .lp-nav__links a[aria-current] {
+    background: #eef1ff;
+    color: var(--blue);
+  }
+
+  /* ───────── 最初の画面 ───────── */
+  .doc-top {
+    padding-top: 68px;
+    background: var(--blue);
+    color: #fff;
+    text-align: center;
+  }
+
+  html.doc .draft-notice {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 10px;
+    max-width: calc(100% - 32px);
+    padding: 6px 18px;
+    border: 0;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .14);
+    color: #fff;
+    font-weight: 700;
+  }
+
+  html.doc .draft-notice__label {
+    color: var(--gold);
+  }
+
+  html.doc .page-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    max-width: none;
+    padding: clamp(48px, 7vw, 92px) 16px clamp(108px, 13vw, 168px);
+    background: var(--blue);
+    color: #fff;
+    text-align: center;
+  }
+
+  .doc .page-header > :not(.blob) {
+    position: relative;
+    z-index: 2;
+  }
+
+  html.doc .page-header .eyebrow {
+    margin: 0 0 20px;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+
+  html.doc .page-header h1 {
+    max-width: 960px;
+    font-size: clamp(30px, 7.4vw, 76px);
+    overflow-wrap: anywhere;
+  }
+
+  html.doc .page-header__lead {
+    max-width: 620px;
+    margin: 24px 0 0;
+    color: #fff;
+    font-size: clamp(14px, 1.6vw, 17px);
+    font-weight: 700;
+  }
+
+  .doc .page-header :focus-visible {
+    outline-color: var(--gold);
+  }
+
+  html.doc .document-meta {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0 16px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  html.doc .document-meta span {
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: var(--surface-subtle);
+  }
+
+  html.doc .document-meta span + span::before {
+    display: none;
+  }
+
+  html.doc .document-meta__status {
+    background: var(--accent-soft);
+    color: var(--blue);
+  }
+
+  /* ───────── 帯 ───────── */
+  .doc .doc-band {
+    padding: clamp(72px, 9vw, 120px) max(16px, calc((100% - 960px) / 2));
+    text-align: center;
+  }
+
+  .doc .doc-band--tint {
+    background: var(--bg);
+  }
+
+  .doc .doc-band--warn {
+    margin-top: 40px;
+    background: var(--gold);
+  }
+
+  .doc .doc-band--warn .kicker,
+  .doc .doc-band--warn .section-head__lead {
+    color: var(--ink);
+  }
+
+  .doc .doc-band__action {
+    margin-top: 32px;
+  }
+
+  .doc .doc-no {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 20px;
+    border-radius: 15px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .doc .doc-band:nth-of-type(3) .doc-no,
+  .doc .legal-content > section:nth-of-type(3n + 2) .doc-no {
+    background: var(--yellow);
+  }
+
+  .doc .doc-band:nth-of-type(4) .doc-no,
+  .doc .legal-content > section:nth-of-type(3n) .doc-no {
+    background: var(--green);
+  }
+
+  .doc .doc-column {
+    width: min(760px, 100%);
+    margin: 32px auto 0;
+    text-align: left;
+  }
+
+  .doc .doc-column li + li {
+    margin-top: 10px;
+  }
+
+  .doc .doc-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+
+  .doc .doc-cards > * {
+    padding: 28px 24px;
+    border: 1px solid var(--rule);
+    border-radius: 26px;
+    background: #fff;
+  }
+
+  .doc .doc-cards__no {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    color: var(--blue);
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .doc .doc-cards li p {
+    margin-top: 16px;
+    font-weight: 700;
+  }
+
+  .doc .doc-cards small {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+  }
+
+  .doc .doc-cards h3 {
+    margin: 8px 0 10px;
+    font-size: 18px;
+  }
+
+  .doc .doc-cards article p {
+    color: var(--sub);
+    font-size: 14px;
+  }
+
+  /* 最後の青い帯。長い見出しなので、トップより小さくする。 */
+  .doc .doc-final h2 {
+    max-width: 880px;
+    margin: 0;
+    font-size: clamp(26px, 4.6vw, 52px);
+  }
+
+  .doc .doc-final p {
+    max-width: 620px;
+    font-size: 15px;
+  }
+
+  html.doc .doc-final .kicker {
+    margin: 0 0 16px;
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  .doc .doc-final .pill {
+    margin-top: 32px;
+  }
+
+  .doc .doc-final--page {
+    min-height: 68vh;
+    justify-content: center;
+    padding-top: 48px;
+  }
+
+  .doc .doc-final h1 {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: clamp(26px, 7.2vw, 72px);
+  }
+
+  /* ───────── 規約などの本文 ───────── */
+  html.doc .content-grid {
+    display: block;
+    padding: 0;
+  }
+
+  /* 目次は、左の列ではなく、中央に並ぶ丸いボタンにする。 */
+  html.doc .content-nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: min(860px, 100% - 32px);
+    margin: 0 auto;
+    padding: 64px 0 56px;
+    border: 0;
+  }
+
+  html.doc .content-nav strong {
+    width: 100%;
+    padding: 0 0 12px;
+    color: var(--blue);
+    font-size: 14px;
+    letter-spacing: .1em;
+    text-align: center;
+  }
+
+  html.doc .content-nav a {
+    padding: 5px 16px;
+    border: 2px solid var(--rule);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    transition: border-color .2s ease, color .2s ease;
+  }
+
+  html.doc .content-nav a:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+
+  html.doc .legal-content > section {
+    padding: clamp(64px, 8vw, 104px) max(16px, calc((100% - 760px) / 2));
+    border: 0;
+  }
+
+  html.doc .legal-content > section:nth-of-type(odd) {
+    background: var(--bg);
+  }
+
+  html.doc .legal-content > section > h2 {
+    margin: 0 0 36px;
+    font-size: clamp(24px, 3.6vw, 40px);
+    text-align: center;
+  }
+
+  html.doc .legal-content h3 {
+    margin: 32px 0 8px;
+    font-size: 17px;
+  }
+
+  html.doc .legal-content > .pending-box {
+    width: min(760px, 100% - 32px);
+    margin: 0 auto 64px;
+  }
+
+  .doc :is(.fact-box, .pending-box) {
+    border: 0;
+  }
+
+  html.doc :is(.fact-box, .pending-box) {
+    padding: 20px 24px;
+    border: 0;
+    border-radius: 26px;
+  }
+
+  html.doc :is(.fact-box, .pending-box) p {
+    margin: 0;
+  }
+
+  .doc :is(.legal-content, .doc-column) li::marker {
+    color: var(--blue);
+  }
+
+  .doc :is(.legal-content, .doc-column) :is(p, li) a {
+    border-radius: 4px;
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 760px) {
+    .lp-nav.doc-nav {
+      flex-wrap: wrap;
+      height: auto;
+      row-gap: 0;
+      padding-top: 8px;
+      padding-bottom: 6px;
+    }
+
+    .doc-nav .lp-nav__links {
+      display: flex;
+      order: 3;
+      justify-content: center;
+      width: 100%;
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    .doc-nav .lp-nav__links a {
+      padding: 0 11px;
+      min-height: 34px;
+    }
+
+    .doc-top {
+      padding-top: 104px;
+    }
+
+    html.doc section[id] {
+      scroll-margin-top: 100px;
+    }
+
+    .doc .doc-cards {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 32px;
+    }
+  }
+}
+
+@media print {
+  .doc-nav,
+  .doc .lp-footer,
+  .doc .blob {
+    display: none;
+  }
+
+  html.doc {
+    background: #fff;
+  }
+
+  /* landing.css が消す段落の余白を、印刷でも戻す。 */
+  html.doc p {
+    margin-block: .8em;
+  }
+}

@@ -1,0 +1,5 @@
+---
+// ホバーで文字が順番に跳ねる(landing.css の .hop)。読み上げには1つの言葉として渡す。
+const { text } = Astro.props;
+---
+<span class="hop"><span class="visually-hidden">{text}</span><span aria-hidden="true">{[...text].map((char, i) => <span style={`--i:${i}`}>{char}</span>)}</span></span>

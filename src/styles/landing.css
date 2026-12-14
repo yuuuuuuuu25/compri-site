@@ -90,8 +90,14 @@ html.lp body {
 }
 
 .lp a.pill:hover {
-  translate: 0 -2px;
-  box-shadow: 0 10px 24px -12px rgba(8, 16, 70, .55);
+  translate: 0 -1px;
+  box-shadow: 0 8px 18px -12px rgba(8, 16, 70, .55);
+}
+
+.lp a.pill:active,
+.hero__retry:active {
+  translate: 0;
+  scale: .97;
 }
 
 .lp .pill--large {
@@ -157,10 +163,6 @@ html.lp body {
   min-height: 44px;
 }
 
-.lp-nav__links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
 
 .lp .lp-nav.is-solid .lp-nav__cta {
   background: var(--ink);
@@ -373,7 +375,7 @@ html.lp body {
 }
 
 .lp .tag__price .num {
-  font-size: calc(var(--tw) * .31);
+  font-size: calc(var(--tw) * .29);
   font-weight: 800;
 }
 
@@ -409,8 +411,38 @@ html.lp body {
 }
 
 .tag__foot {
-  margin-top: calc(var(--tw) * .025);
-  padding-top: calc(var(--tw) * .03);
+  margin-top: calc(var(--tw) * .012);
+  padding-top: calc(var(--tw) * .022);
+}
+
+/* 実際の値札のように、値段の下にバーコードを置く。 */
+.tag__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: var(--ink);
+}
+
+.tag__bars {
+  width: min(118px, 76%);
+  height: clamp(18px, 3.4svh, 28px);
+  fill: currentColor;
+}
+
+.tag__code {
+  font-size: 8px;
+  letter-spacing: .12em;
+  line-height: 1.2;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .tag__per {
@@ -508,16 +540,26 @@ html.lp body {
 }
 
 .hero__retry {
-  min-height: 44px;
-  padding: 0 4px;
-  border: 0;
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 2px solid rgba(255, 255, 255, .75);
+  border-radius: 999px;
+  background: transparent;
   color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  font-size: 15px;
+  font-weight: 800;
   cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, translate .2s ease;
+}
+
+.hero__retry span {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 1;
+  transition: rotate .5s cubic-bezier(.2, .7, .2, 1);
 }
 
 .lp .hero__noscript {
@@ -806,6 +848,130 @@ html.lp body {
 
 .lp .field input {
   font-size: 22px;
+}
+
+/* 入力欄とプルダウンは、乗せると枠が青くなる。 */
+.field input,
+.field select,
+.select__button {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.field > span,
+.field > label {
+  transition: color .2s ease;
+}
+
+.field:focus-within > span,
+.field:focus-within > label {
+  color: var(--blue);
+}
+
+.field input:focus,
+.select.is-open .select__button {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(54, 89, 217, .18);
+}
+
+@media (hover: hover) {
+  .field input:hover,
+  .field select:hover,
+  .select__button:hover {
+    border-color: var(--blue);
+  }
+}
+
+/* ───────── プルダウン(select.ts) ───────── */
+.select {
+  position: relative;
+  min-width: 0;
+}
+
+.select__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 12px;
+  border: 1px solid #a9adb9;
+  border-radius: 13px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.select__button::after {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid var(--blue);
+  border-width: 0 2px 2px 0;
+  content: '';
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate .25s ease, translate .25s ease;
+}
+
+.select.is-open .select__button::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+.select__list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  visibility: hidden;
+  min-width: max(100%, 104px);
+  margin: 0;
+  padding: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 36px -16px rgba(8, 16, 70, .45);
+  list-style: none;
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity .15s ease, visibility .15s ease, translate .15s ease;
+}
+
+.select.is-open .select__list {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.select__option {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.select__option.is-active {
+  background: #eef1ff;
+  color: var(--blue);
+}
+
+.select__option[aria-selected='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.select__option[aria-selected='true'].is-active {
+  box-shadow: inset 0 0 0 2px var(--gold);
 }
 
 .lp .calc__unit {
@@ -1125,25 +1291,84 @@ html.lp body {
   display: none;
 }
 
+.faq summary::before,
 .faq summary::after {
   position: absolute;
-  top: 50%;
-  right: 6px;
-  color: var(--blue);
-  content: '+';
-  font-size: 28px;
-  font-weight: 500;
-  translate: 0 -50%;
+  top: calc(50% - 1px);
+  right: 8px;
+  width: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  content: '';
+  transition: rotate .28s cubic-bezier(.2, .7, .2, 1);
 }
 
-.faq details[open] summary::after {
-  content: '−';
+.faq summary::after {
+  rotate: 90deg;
+}
+
+.faq details[open]:not(.is-closing) summary::after {
+  rotate: 0deg;
 }
 
 .lp .faq details p {
   margin: -4px 0 22px;
   color: #45464c;
   font-size: 15px;
+}
+
+/* ───────── ホバーの動き ───────── */
+/* 文字が左から順番に跳ねる。 */
+.hop {
+  white-space: nowrap;
+}
+
+.hop [style] {
+  display: inline-block;
+  white-space: pre;
+}
+
+a:focus-visible > .hop [style] {
+  animation: hop .3s ease-out calc(var(--i) * 18ms);
+}
+
+@keyframes hop {
+  45% { translate: 0 -.18em; }
+}
+
+.arrow {
+  display: inline-block;
+  transition: translate .25s cubic-bezier(.2, .7, .2, 1);
+}
+
+.faq summary {
+  transition: color .2s ease;
+}
+
+@media (hover: hover) {
+  a:hover > .hop [style] {
+    animation: hop .3s ease-out calc(var(--i) * 18ms);
+  }
+
+  .lp .hero__how:hover .arrow {
+    translate: 0 4px;
+  }
+
+  .trust__link a:hover .arrow,
+  .faq__more a:hover .arrow {
+    translate: 5px 0;
+  }
+
+  .faq summary:hover {
+    color: var(--blue);
+  }
+
+  .hero__retry:hover {
+    border-color: #fff;
+    background: #fff;
+    color: var(--blue);
+  }
 }
 
 /* ───────── 8. 最後の案内 ───────── */
@@ -1209,10 +1434,6 @@ html.lp body {
   min-height: 40px;
 }
 
-.lp-footer a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 
 .lp .lp-footer p {
   margin-top: 12px;
@@ -1332,6 +1553,12 @@ html.lp body {
     min-height: 38px;
     padding: 0 14px;
     font-size: 12px;
+  }
+
+  /* 英語の「近日公開」は長いので、画面の端にはみ出さない大きさにする。 */
+  html.lp[lang='en'] .lp-nav__cta {
+    padding: 0 10px;
+    font-size: 11px;
   }
 
   .hero {

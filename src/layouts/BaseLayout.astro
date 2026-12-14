@@ -1,4 +1,5 @@
 ---
+import DocShell from '@/components/doc/DocShell.astro';
 import DraftNotice from '@/components/DraftNotice.astro';
 import { siteConfig } from '@/config/site';
 import { sitePath } from '@/lib/paths';
@@ -33,6 +34,9 @@ const routePath = currentPath.startsWith(baseURL)
   ? `/${currentPath.slice(baseURL.length)}`
   : currentPath;
 const normalizedRoute = routePath === '//' ? '/' : routePath;
+// 招待ページは、以前の見た目のまま出す。ほかの下層ページはトップと同じ枠を使う。
+const classic = normalizedRoute === '/invite/';
+const docShell = !landing && !classic;
 const japaneseRoute = isEnglish
   ? (normalizedRoute === '/en/' ? '/' : normalizedRoute.replace(/^\/en/, ''))
   : normalizedRoute;
@@ -71,7 +75,7 @@ const languageHref = isEnglish ? sitePath('/') : sitePath('/en/');
 ---
 
 <!doctype html>
-<html lang={lang} class={landing ? 'lp' : undefined}>
+<html lang={lang} class={landing ? 'lp' : docShell ? 'lp doc' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -94,7 +98,7 @@ const languageHref = isEnglish ? sitePath('/') : sitePath('/en/');
     )}
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    {landing ? (
+    {landing || docShell ? (
       <meta name="theme-color" content="#3659d9" />
     ) : (
       <>
@@ -119,6 +123,10 @@ const languageHref = isEnglish ? sitePath('/') : sitePath('/en/');
     <a class="skip-link" href="#main-content">{isEnglish ? 'Skip to content' : '本文へ移動'}</a>
     {landing ? (
       <slot />
+    ) : docShell ? (
+      <DocShell lang={lang}>
+        <slot />
+      </DocShell>
     ) : (
       <div class="site-shell">
         <header class="site-header">
