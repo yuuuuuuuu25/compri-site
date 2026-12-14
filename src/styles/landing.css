@@ -1457,7 +1457,8 @@ a:focus-visible > .hop [style] {
   width: 96px;
   height: 96px;
   border-radius: 22px;
-  box-shadow: 0 0 0 3px #fff, 0 18px 36px -14px rgba(8, 16, 70, .55);
+  /* 地と同じ青なので、周り全体の影で輪郭を出す。 */
+  box-shadow: 0 0 18px rgba(8, 16, 70, .3), 0 18px 36px -12px rgba(8, 16, 70, .6);
 }
 
 .lp .final h2 {
