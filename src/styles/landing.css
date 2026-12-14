@@ -516,6 +516,21 @@ html.lp body {
   font-weight: 700;
 }
 
+/* マウスで使う端末では「クリック」、指で触る端末では「タップ」と案内する。 */
+.lp .on-mouse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lp .on-touch {
+    display: none;
+  }
+
+  .lp .on-mouse {
+    display: inline;
+  }
+}
+
 .hero__hint::before {
   display: inline-block;
   margin-right: 8px;
@@ -1090,7 +1105,7 @@ html.lp body {
   flex-direction: column;
   justify-content: center;
   min-height: 78svh;
-  opacity: .55;
+  opacity: .8;
   transition: opacity .35s ease;
 }
 
@@ -1553,12 +1568,6 @@ a:focus-visible > .hop [style] {
     min-height: 38px;
     padding: 0 14px;
     font-size: 12px;
-  }
-
-  /* 英語の「近日公開」は長いので、画面の端にはみ出さない大きさにする。 */
-  html.lp[lang='en'] .lp-nav__cta {
-    padding: 0 10px;
-    font-size: 11px;
   }
 
   .hero {

@@ -40,7 +40,7 @@
   }
 
   .doc-nav .lp-nav__links a[aria-current] {
-    background: rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .12);
   }
 
   .doc-nav.is-solid .lp-nav__links a[aria-current] {
@@ -65,7 +65,7 @@
     padding: 6px 18px;
     border: 0;
     border-radius: 18px;
-    background: rgba(255, 255, 255, .14);
+    background: rgba(0, 0, 0, .16);
     color: #fff;
     font-weight: 700;
   }
@@ -269,7 +269,8 @@
 
   html.doc .doc-final .kicker {
     margin: 0 0 16px;
-    color: var(--gold);
+    /* 青の上の小さい文字なので、--gold より明るくする。 */
+    color: #ffe0a3;
     font-size: 14px;
   }
 

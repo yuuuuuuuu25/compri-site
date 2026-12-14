@@ -127,7 +127,7 @@ const storyShots = [addShot, detailShot, shareShot];
       <a href="#calc"><Hop text={t.nav.calc} /></a>
       <a href="#faq"><Hop text={t.nav.faq} /></a>
     </nav>
-    <StoreButton lang={lang} class="lp-nav__cta" />
+    <StoreButton lang={lang} nav class="lp-nav__cta" />
   </header>
 
   <main id="main-content">
@@ -192,7 +192,7 @@ const storyShots = [addShot, detailShot, shareShot];
       </div>
 
       <div class="hero__foot">
-        <p class="hero__hint when-ask">{t.hero.hint}</p>
+        <p class="hero__hint when-ask"><span class="on-touch">{t.hero.hint}</span><span class="on-mouse">{t.hero.hintMouse}</span></p>
         <div class="hero__actions when-answered">
           <StoreButton lang={lang} class="pill--large" />
           <a class="hero__how" href="#how"><Hop text={t.cta.how} /> <span class="arrow" aria-hidden="true">↓</span></a>

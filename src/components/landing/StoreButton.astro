@@ -6,21 +6,25 @@ interface Props {
   lang: Lang;
   /** 最後の案内欄では、自分自身へのリンクにしない。 */
   final?: boolean;
+  /** 上のメニューでは、短い言葉にする(英語は長いと画面からはみ出す)。 */
+  nav?: boolean;
   class?: string;
   /** トップ以外から、トップの案内欄へ送るときのトップのURL。 */
   home?: string;
 }
 
-const { lang, final = false, class: className, home = '' } = Astro.props;
+const { lang, final = false, nav = false, class: className, home = '' } = Astro.props;
 const t = copy[lang].cta;
+const soon = nav ? t.navSoon : t.soon;
+const get = nav ? t.navGet : t.get;
 // 公開したら config の appStoreUrl に URL を入れる。
 const url: string = siteConfig.appStoreUrl;
 ---
 
 {url ? (
-  <a class:list={['pill', className]} href={url}>{t.get}</a>
+  <a class:list={['pill', className]} href={url}>{get}</a>
 ) : final ? (
-  <span class:list={['pill', 'pill--static', className]}>{t.soon}</span>
+  <span class:list={['pill', 'pill--static', className]}>{soon}</span>
 ) : (
-  <a class:list={['pill', className]} href={`${home}#get`}>{t.soon}</a>
+  <a class:list={['pill', className]} href={`${home}#get`}>{soon}</a>
 )}

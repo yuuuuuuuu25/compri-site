@@ -7,12 +7,13 @@ export const copy = {
         '値段と量を記録すると、単価を100gあたり・100mlあたり・1個あたりにそろえて、いちばん安い店がわかるiPhoneアプリ。ふたりで一覧を共有できます。',
     },
     nav: { how: 'つかい方', calc: '単価くらべ', faq: 'よくある質問' },
-    cta: { soon: 'App Storeで近日公開', get: 'App Storeで入手', how: '使い方を見る' },
+    cta: { soon: 'App Storeで近日公開', get: 'App Storeで入手', navSoon: 'App Storeで近日公開', navGet: 'App Storeで入手', how: '使い方を見る' },
     ctaNote: 'iPhone（iOS 17以降）・登録せずに始められる',
     hero: {
       // {…} は、クイズの組(lib/quiz-rounds.js)の値に置き換える。
       question: [['{low}', '円と', '{high}', '円'], ['お得なのはどっち？']],
       hint: '値札をタップして答え合わせ',
+      hintMouse: '値札をクリックして答え合わせ',
       right: ['正解！', '{win}', '円のほう。'],
       wrong: ['実は', '{win}', '円のほう。'],
       after: ['{gap}円安い{item}は、|{per}では|{diff}円高かった。', '値段と量を|記録するだけで、|Compriが|この計算をします。'],
@@ -135,11 +136,12 @@ export const copy = {
         'An iPhone app that turns the prices you record into per-100g, per-100ml or per-item prices, so you can see which store is cheapest. Shareable with one other person.',
     },
     nav: { how: 'How it works', calc: 'Calculator', faq: 'FAQ' },
-    cta: { soon: 'Coming soon to the App Store', get: 'Get it on the App Store', how: 'See how it works' },
+    cta: { soon: 'Coming soon to the App Store', get: 'Get it on the App Store', navSoon: 'Coming soon', navGet: 'Get the app', how: 'See how it works' },
     ctaNote: 'iPhone (iOS 17 or later) · No sign-up needed',
     hero: {
       question: [['¥', '{low}', ' or ¥', '{high}', ':'], ['which is the better deal?']],
       hint: 'Tap a price tag to find out',
+      hintMouse: 'Click a price tag to find out',
       right: ['Right! It’s ¥', '{win}', '.'],
       wrong: ['Actually, it’s ¥', '{win}', '.'],
       after: ['The one that costs ¥{gap} less is ¥{diff} more {per}.', 'Compri does this math from the prices you record.'],
