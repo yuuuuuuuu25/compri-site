@@ -117,16 +117,19 @@ const storyShots = [addShot, detailShot, shareShot];
 
 <div class="lp">
   <header class="lp-nav" data-nav>
-    <a class="lp-logo" href={sitePath(`${prefix}/`)}>
-      <img class="lp-logo__white" src={sitePath('/brand/logo-reverse.svg')} alt="Compri" width="135" height="46" />
-      <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" />
+    <a class="lp-logo" href={sitePath(`${prefix}/`)} draggable="false">
+      <img class="lp-logo__white" src={sitePath('/brand/logo-reverse.svg')} alt="Compri" width="135" height="46" draggable="false" />
+      <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" draggable="false" />
     </a>
     <nav class="lp-nav__links" aria-label={t.navLabel}>
       <a href="#how"><Hop text={t.nav.how} /></a>
       <a href="#calc"><Hop text={t.nav.calc} /></a>
       <a href="#faq"><Hop text={t.nav.faq} /></a>
     </nav>
-    <StoreButton lang={lang} nav class="lp-nav__cta" />
+    <div class="lp-nav__end">
+      <a class="lp-nav__lang" href={sitePath(lang === 'en' ? '/' : '/en/')} lang={lang === 'en' ? 'ja' : 'en'}><Hop text={lang === 'en' ? '日本語' : 'EN'} /></a>
+      <StoreButton lang={lang} nav class="lp-nav__cta" />
+    </div>
   </header>
 
   <main id="main-content">
@@ -291,6 +294,7 @@ const storyShots = [addShot, detailShot, shareShot];
                   class:list={['story__shot', { 'is-active': index === 0 }]}
                   src={shot}
                   alt={t.story.steps[index].alt}
+                  draggable="false"
                   widths={[360, 560, 760]}
                   sizes="340px"
                 />
@@ -323,7 +327,7 @@ const storyShots = [addShot, detailShot, shareShot];
           <h3>{t.home.widget.title}</h3>
           <p class="phrases"><Phrases text={t.home.widget.body} /></p>
           <div class="home__art">
-            <Image class="widget" src={widgetShot} alt={t.home.widget.alt} widths={[360, 560, 760]} sizes="(max-width: 700px) 80vw, 380px" />
+            <Image class="widget" draggable="false" src={widgetShot} alt={t.home.widget.alt} widths={[360, 560, 760]} sizes="(max-width: 700px) 80vw, 380px" />
           </div>
         </article>
         <article class="home__card home__card--scan" data-reveal>
@@ -368,7 +372,7 @@ const storyShots = [addShot, detailShot, shareShot];
     </section>
 
     <section class="final" id="get" aria-labelledby="final-title">
-      <img class="final__icon" src={sitePath('/brand/app-icon.svg')} alt="" width="96" height="96" />
+      <img class="final__icon" src={sitePath('/brand/app-icon.svg')} alt="" draggable="false" width="96" height="96" />
       <h2 id="final-title"><Chunks parts={t.final.title} lang={lang} /></h2>
       <StoreButton lang={lang} final class="pill--large" />
       <p>{t.ctaNote}</p>

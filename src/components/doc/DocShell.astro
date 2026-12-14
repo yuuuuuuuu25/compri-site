@@ -28,9 +28,9 @@ const items = [
 
 <div class="lp">
   <header class="lp-nav doc-nav" data-nav>
-    <a class="lp-logo" href={home}>
-      <img class="lp-logo__white" src={sitePath('/brand/logo-reverse.svg')} alt="Compri" width="135" height="46" />
-      <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" />
+    <a class="lp-logo" href={home} draggable="false">
+      <img class="lp-logo__white" src={sitePath('/brand/logo-reverse.svg')} alt="Compri" width="135" height="46" draggable="false" />
+      <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" draggable="false" />
     </a>
     <nav class="lp-nav__links" aria-label={isEnglish ? 'Main navigation' : 'メインナビゲーション'}>
       {items.map((item) => (

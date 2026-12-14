@@ -185,6 +185,36 @@ html.lp body {
   min-height: 44px;
 }
 
+.lp-nav__end {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 18px);
+}
+
+.lp-nav__lang {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+/* 飾りと画面の見本は、なぞって選んだり画像を掴んで持ち出したりできないようにする。本文は選べるまま。 */
+.lp img,
+.lp .lp-logo,
+.lp .phone,
+.lp .scatter__stage,
+.lp .blob,
+.lp .stamp {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
 
 .lp .lp-nav.is-solid .lp-nav__cta {
   background: var(--ink);
@@ -1581,7 +1611,10 @@ a:focus-visible > .hop [style] {
 
 @media (max-width: 37.5em) {
   .lp-nav {
-    height: 60px;
+    /* 文字を大きくする設定でボタンが2行以上になっても、収まるように高さを伸ばす。 */
+    height: auto;
+    min-height: 60px;
+    padding-block: 4px;
   }
 
   .lp-logo img {
@@ -1817,5 +1850,35 @@ a:focus-visible > .hop [style] {
   .lp *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* 狭いスマホでは、言語の切り替えとボタンが 1 行に並ぶように、すき間とロゴを詰める。 */
+@media (max-width: 37.5em) {
+  .lp-nav,
+  .lp-nav__end {
+    gap: 8px;
+  }
+
+  .lp-nav__lang {
+    min-width: 36px;
+  }
+
+  .lp .lp-nav .lp-nav__cta {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 21.25em) {
+  .lp-nav {
+    padding-inline: 12px;
+  }
+
+  .lp-logo img {
+    height: 34px;
+  }
+
+  .lp .lp-nav .lp-nav__cta {
+    padding-inline: 8px;
   }
 }
