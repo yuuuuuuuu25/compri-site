@@ -11,6 +11,8 @@ export const siteConfig = {
   tradeName: '',
   supportEmail: '',
   publicSiteUrl: 'https://compri.jp',
+  // 公開したらアプリのURLを入れる。トップのボタンが「App Storeで入手」に切り替わる。
+  appStoreUrl: '',
   minimumAge: '',
   governingLaw: '',
   jurisdiction: '',

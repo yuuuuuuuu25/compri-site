@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8196f5"/>
-      <stop offset="1" stop-color="#3659d9"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="18" fill="url(#g)"/>
-  <path d="M42.5 20.9A17 17 0 1 0 42.5 43" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 36 216 208" role="img" aria-label="Compri favicon"><style>@media(prefers-color-scheme:dark){#basket-front{fill:#8196F5}}</style><g fill="#E9AC45"><circle cx="84" cy="106" r="29"/></g><g fill="#69B39B"><rect x="132" y="55" width="49" height="94" rx="12" transform="rotate(-11 156.5 102)"/></g><g id="basket-front" fill="#3659D9"><path fill-rule="evenodd" d="M42 148H214L194 215Q191 230 176 230H80Q65 230 62 215Z M105 169a7 7 0 0 1 7 7v23a7 7 0 0 1-14 0v-23a7 7 0 0 1 7-7Z M151 169a7 7 0 0 1 7 7v23a7 7 0 0 1-14 0v-23a7 7 0 0 1 7-7Z"/><rect x="30" y="133" width="196" height="19" rx="9.5"/></g></svg>

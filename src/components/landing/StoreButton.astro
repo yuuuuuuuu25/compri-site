@@ -1,0 +1,24 @@
+---
+import { siteConfig } from '@/config/site';
+import { copy, type Lang } from './copy';
+
+interface Props {
+  lang: Lang;
+  /** 最後の案内欄では、自分自身へのリンクにしない。 */
+  final?: boolean;
+  class?: string;
+}
+
+const { lang, final = false, class: className } = Astro.props;
+const t = copy[lang].cta;
+// 公開したら config の appStoreUrl に URL を入れる。
+const url: string = siteConfig.appStoreUrl;
+---
+
+{url ? (
+  <a class:list={['pill', className]} href={url}>{t.get}</a>
+) : final ? (
+  <span class:list={['pill', 'pill--static', className]}>{t.soon}</span>
+) : (
+  <a class:list={['pill', className]} href="#get">{t.soon}</a>
+)}

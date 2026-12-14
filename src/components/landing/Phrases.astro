@@ -1,0 +1,10 @@
+---
+// 日本語の本文を文節の切れ目(|)でだけ折り返す。親に class="phrases" を付けて使う。
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split('|');
+---
+
+{parts.map((part, index) => (<Fragment>{index > 0 && <wbr />}{part}</Fragment>))}

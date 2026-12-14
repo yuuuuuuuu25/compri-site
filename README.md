@@ -20,7 +20,7 @@ npm run build
 
 ## ページ構成
 
-- `/`、`/en/`: 公式トップ
+- `/`、`/en/`: アプリの配布ページ(`src/components/landing/`。文言は `copy.ts`、アプリの画面は `src/assets/screens/`)
 - `/support/`、`/en/support/`: FAQ・問い合わせ
 - `/privacy/`、`/en/privacy/`: プライバシーポリシー
 - `/terms/`、`/en/terms/`: 利用規約
@@ -46,7 +46,9 @@ Universal Links用の`public/.well-known/apple-app-site-association`はビルド
 - 日本語・英語ドラフトの法務確認
 - App Store Connectのプライバシー回答との最終照合
 
-`draft: true` の間は全ページにドラフト表示と `noindex, nofollow` を付け、生成する`robots.txt`でもクロールを拒否します。
+App Store で公開したら `appStoreUrl` にアプリのURLを入れてください。トップのボタンが「App Storeで入手」に切り替わります。公開前にウィジェットと値札の読み取りを実機で確認してください。
+
+`draft: true` の間はサポート・法務ページにドラフト表示、全ページに `noindex, nofollow` を付け、生成する`robots.txt`でもクロールを拒否します。
 
 ## GitHub Pages
 

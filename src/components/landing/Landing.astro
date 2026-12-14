@@ -1,0 +1,382 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource/zen-kaku-gothic-new/500.css';
+import '@fontsource/zen-kaku-gothic-new/700.css';
+import '@fontsource/zen-kaku-gothic-new/900.css';
+import '@fontsource/barlow-semi-condensed/latin-600.css';
+import '@fontsource/barlow-semi-condensed/latin-700.css';
+import '@fontsource/barlow-semi-condensed/latin-800.css';
+import '@/styles/landing.css';
+import addShot from '@/assets/screens/add.png';
+import detailShot from '@/assets/screens/detail.png';
+import listShot from '@/assets/screens/list.png';
+import scanShot from '@/assets/screens/scan.png';
+import shareShot from '@/assets/screens/share.png';
+import widgetShot from '@/assets/screens/widget.png';
+import { siteConfig } from '@/config/site';
+import { sitePath } from '@/lib/paths';
+import { QUIZ_ROUNDS } from '@/lib/quiz-rounds.js';
+import { UNITS, compare } from '@/lib/unit-price.js';
+import Chunks from './Chunks.astro';
+import Phone from './Phone.astro';
+import Phrases from './Phrases.astro';
+import StoreButton from './StoreButton.astro';
+import { copy, type Lang } from './copy';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const prefix = lang === 'en' ? '/en' : '';
+const operator = siteConfig.tradeName || siteConfig.operatorName;
+
+// 計算機の初期値(米 5kg と 3kg)。JavaScriptが無くても結果が読める。
+const initial = {
+  a: { price: '4280', amount: '5', unit: 'kg' },
+  b: { price: '2680', amount: '3', unit: 'kg' },
+};
+const result = compare(initial.a, initial.b);
+const winner = result.status === 'a' || result.status === 'b' ? result.status : null;
+const perLabel = result.a ? t.calc.per[result.a.dimension as keyof typeof t.calc.per] : '';
+const resultText = winner
+  ? t.calc.cheaper
+      .replace('{name}', t.calc[winner])
+      .replace('{per}', perLabel)
+      .replace('{diff}', (result.diff ?? 0).toFixed(2))
+  : t.calc.same;
+const unitLabel = (unit: string) => (lang === 'en' && unit === '個' ? 'items' : unit);
+const calcStrings = {
+  a: t.calc.a,
+  b: t.calc.b,
+  per: t.calc.per,
+  cheaper: t.calc.cheaper,
+  same: t.calc.same,
+  incomplete: t.calc.incomplete,
+  mismatch: t.calc.mismatch,
+};
+
+// 円記号は数字と離れて折り返さないように、数字の側へ移す。
+const answers = (['right', 'wrong'] as const).map((kind) => {
+  const [head, , tail] = t.hero[kind];
+  const yen = head.endsWith('¥') ? '¥' : '';
+  return { kind, head: head.slice(0, head.length - yen.length).trim(), yen, tail };
+});
+
+// 値札クイズ。最初の組はHTMLに書き出し、残りは data-rounds からスクリプトが差し替える。
+const rounds = QUIZ_ROUNDS.map((round) => {
+  const [left, right] = round.tags;
+  const quiz = compare(left, right);
+  const winIndex = quiz.status === 'a' ? 0 : 1;
+  const units = [quiz.a!, quiz.b!];
+  const prices = round.tags.map((tag) => Number(tag.price));
+  const per = t.calc.per[units[0].dimension as keyof typeof t.calc.per];
+  const item = t.hero.items[round.key as keyof typeof t.hero.items];
+  // 英語の品名は文の中では小文字、値札では大文字で始める。
+  const itemLabel = item.charAt(0).toUpperCase() + item.slice(1);
+  const size = ({ amount, unit }: (typeof round.tags)[number]) =>
+    lang === 'en' && unit === '個' ? `×${amount}` : `${amount}${unit}`;
+  // 得なほうの値札が安いなら、量が少ないほうが得な組。
+  const smallWins = prices[winIndex] === Math.min(...prices);
+  return {
+    low: String(Math.min(...prices)),
+    high: String(Math.max(...prices)),
+    win: round.tags[winIndex].price,
+    lead: t.hero.lead.replace('{item}', item),
+    after: (smallWins ? t.hero.afterSmall : t.hero.after[0])
+      .replace('{gap}', String(Math.abs(prices[0] - prices[1])))
+      .replace('{item}', item)
+      .replace('{per}', per)
+      .replace('{diff}', (quiz.diff ?? 0).toFixed(2)),
+    tags: round.tags.map((tag, index) => ({
+      item: `${round.emoji} ${itemLabel} ${size(tag)}`,
+      price: tag.price,
+      unit: units[index].value.toFixed(2),
+      per,
+      win: index === winIndex,
+    })),
+  };
+});
+const first = rounds[0];
+const shops = [t.hero.shopA, t.hero.shopB];
+const chipColors = ['#E3F3EE', '#FDEFD6', '#FCE6E2', '#E8ECFB', '#FDEFD6', '#E3F3EE', '#FDF3C9'];
+const storyShots = [addShot, detailShot, shareShot];
+---
+
+<div class="lp">
+  <header class="lp-nav" data-nav>
+    <a class="lp-logo" href={sitePath(`${prefix}/`)}>
+      <img class="lp-logo__white" src={sitePath('/brand/logo-reverse.svg')} alt="Compri" width="135" height="46" />
+      <img class="lp-logo__color" src={sitePath('/brand/logo-horizontal.svg')} alt="" width="135" height="46" />
+    </a>
+    <nav class="lp-nav__links" aria-label={t.navLabel}>
+      <a href="#how">{t.nav.how}</a>
+      <a href="#calc">{t.nav.calc}</a>
+      <a href="#faq">{t.nav.faq}</a>
+    </nav>
+    <StoreButton lang={lang} class="lp-nav__cta" />
+  </header>
+
+  <main id="main-content">
+    <section class="hero" data-quiz data-state="ask" data-rounds={JSON.stringify(rounds)} aria-labelledby="hero-title">
+      <div class="hero__head" aria-live="polite">
+        <h1 id="hero-title">
+          <span class="when-ask">
+            {t.hero.question.map((line) => (
+              <span class="line">
+                {line.map((part) =>
+                  part === '{low}' || part === '{high}' ? (
+                    <span class="num" data-slot={part.slice(1, -1)}>{part === '{low}' ? first.low : first.high}</span>
+                  ) : (
+                    part
+                  ),
+                )}
+              </span>
+            ))}
+          </span>
+          {answers.map((answer) => (
+            <span class={`when-${answer.kind}`}>
+              <span class="chunk">{answer.head}</span>{lang === 'en' ? ' ' : ''}
+              <span class="chunk">{answer.yen}<span class="num" data-slot="win">{first.win}</span>{answer.tail}</span>
+            </span>
+          ))}
+        </h1>
+        <p class="hero__lead">
+          <span class="when-ask" data-slot="lead">{first.lead}</span>
+          <span class="when-answered">
+            <span class="line phrases" data-slot="after"><Phrases text={first.after} /></span>
+            <span class="line phrases"><Phrases text={t.hero.after[1]} /></span>
+          </span>
+        </p>
+      </div>
+
+      <div class="shelf">
+        <span class="shelf__rail" aria-hidden="true"></span>
+        {first.tags.map((tag, index) => (
+          <button type="button" class:list={['tag', tag.win ? 'tag--win' : 'tag--lose']} data-answer={tag.win ? 'right' : 'wrong'}>
+            <span class="tag__shop">
+              <span>{shops[index]}</span>
+              <span class="when-ask">{t.hero.tax}</span>
+              <span class="when-answered"><span data-slot="price">{tag.price}</span>{t.hero.yen}</span>
+            </span>
+            <span class="tag__item" data-slot="item">{tag.item}</span>
+            <span class="tag__front when-ask">
+              <span class="tag__price"><span class="num" data-slot="price">{tag.price}</span><b>{t.hero.yen}</b></span>
+              <span class="tag__foot">{t.hero.pick}</span>
+            </span>
+            <span class="tag__back when-answered">
+              <span class="tag__unit"><span class:list={['num', { 'is-long': tag.unit.length > 5 }]} data-slot="unit">{tag.unit}</span><b>{t.hero.yen}</b></span>
+              <span class="tag__per" data-slot="per">{tag.per}</span>
+            </span>
+            <span class="stamp when-answered">{t.hero.best}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__hint when-ask">{t.hero.hint}</p>
+        <div class="hero__actions when-answered">
+          <StoreButton lang={lang} class="pill--large" />
+          <a class="hero__how" href="#how">{t.cta.how} <span aria-hidden="true">↓</span></a>
+          <button type="button" class="hero__retry" data-retry>{t.hero.retry}</button>
+        </div>
+        <noscript><p class="hero__noscript">{t.hero.noscript}</p></noscript>
+      </div>
+
+      <span class="blob blob--yellow" aria-hidden="true"></span>
+      <span class="blob blob--green" aria-hidden="true"></span>
+      <span class="blob blob--coral" aria-hidden="true"></span>
+    </section>
+
+    <section class="scatter" data-scatter aria-labelledby="scatter-title">
+      <div class="scatter__head">
+        <h2 id="scatter-title">
+          <span class="line">{t.scatter.title[0][0]}</span>
+          <span class="line">
+            <span class:list={{ chunk: lang === 'ja' }}><mark>{t.scatter.title[1][0]}</mark></span><span class:list={{ chunk: lang === 'ja' }}>{t.scatter.title[1][1]}</span>
+          </span>
+        </h2>
+        <p>
+          <span class="line">{t.scatter.lead[0]}</span>
+          <span class="line">{t.scatter.lead[1]}</span>
+        </p>
+        <StoreButton lang={lang} class="pill--large pill--ink" />
+      </div>
+      <div class="scatter__stage">
+        <Phone shot={listShot} alt={t.scatter.alt} />
+        <ul class="chips">
+          {t.scatter.chips.map(([emoji, name, price, per], index) => (
+            <li class="chip" data-depth={[0.9, 0.5, 0.35, 0.75, 0.55, 0.85, 0.3][index]}>
+              <span class="chip__body">
+                <span class="chip__emoji" style={`background:${chipColors[index]}`} aria-hidden="true">{emoji}</span>
+                <span class="chip__text">
+                  <span class="chip__name">{name}<span class="chip__best">・{t.scatter.best}</span></span>
+                  <strong class="num">{price}<small>{t.hero.yen} / {per}</small></strong>
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="calc" id="calc" data-calc data-strings={JSON.stringify(calcStrings)} aria-labelledby="calc-title">
+      <div class="section-head">
+        <p class="kicker">{t.calc.kicker}</p>
+        <h2 id="calc-title"><Chunks parts={t.calc.title} lang={lang} /></h2>
+        <p class="section-head__lead phrases"><Phrases text={t.calc.lead} /></p>
+      </div>
+
+      <div class="calc__cards">
+        {(['a', 'b'] as const).map((side) => (
+          <fieldset class:list={['calc__card', { 'is-win': winner === side }]} data-side={side}>
+            <legend>{t.calc[side]}</legend>
+            <label class="field field--price">
+              <span>{t.calc.price}</span>
+              <input class="num" name="price" inputmode="decimal" autocomplete="off" value={initial[side].price} />
+            </label>
+            <label class="field">
+              <span>{t.calc.amount}</span>
+              <input class="num" name="amount" inputmode="decimal" autocomplete="off" value={initial[side].amount} />
+            </label>
+            <label class="field">
+              <span>{t.calc.unit}</span>
+              <select name="unit">
+                {Object.keys(UNITS).map((unit) => (
+                  <option value={unit} selected={unit === initial[side].unit}>{unitLabel(unit)}</option>
+                ))}
+              </select>
+            </label>
+            <p class="calc__unit">
+              <strong class="num" data-value>{result[side]?.value.toFixed(2)}</strong>
+              <b data-yen>{t.calc.yen}</b>
+              <span data-per>{perLabel}</span>
+            </p>
+            <span class="stamp" aria-hidden="true">{t.hero.best}</span>
+          </fieldset>
+        ))}
+      </div>
+      <p class="calc__result" role="status" data-result>{resultText}</p>
+      <p class="calc__note phrases"><Phrases text={t.calc.note} /></p>
+    </section>
+
+    <section class="story" id="how" data-story aria-labelledby="story-title">
+      <div class="section-head">
+        <p class="kicker">{t.story.kicker}</p>
+        <h2 id="story-title"><Chunks parts={t.story.title} lang={lang} /></h2>
+      </div>
+      <div class="story__body">
+        <div class="story__sticky">
+          <div class="phone phone--stack">
+            <div class="phone__screen">
+              {storyShots.map((shot, index) => (
+                <Image
+                  class:list={['story__shot', { 'is-active': index === 0 }]}
+                  src={shot}
+                  alt={t.story.steps[index].alt}
+                  widths={[360, 560, 760]}
+                  sizes="340px"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <ol class="story__steps">
+          {t.story.steps.map((step, index) => (
+            <li class:list={['story__step', { 'is-active': index === 0 }]} data-step={index}>
+              <div class="story__text">
+                <span class="story__no num" aria-hidden="true">{index + 1}</span>
+                <h3>{step.title}</h3>
+                <p class="phrases"><Phrases text={step.body} /></p>
+              </div>
+              <Phone shot={storyShots[index]} alt={step.alt} class="story__inline" />
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="home" aria-labelledby="home-title">
+      <div class="section-head">
+        <p class="kicker">{t.home.kicker}</p>
+        <h2 id="home-title"><Chunks parts={t.home.title} lang={lang} /></h2>
+      </div>
+      <div class="home__cards">
+        <article class="home__card home__card--widget" data-reveal>
+          <h3>{t.home.widget.title}</h3>
+          <p class="phrases"><Phrases text={t.home.widget.body} /></p>
+          <div class="home__art">
+            <Image class="widget" src={widgetShot} alt={t.home.widget.alt} widths={[360, 560, 760]} sizes="(max-width: 700px) 80vw, 380px" />
+          </div>
+        </article>
+        <article class="home__card home__card--scan" data-reveal>
+          <h3>{t.home.scan.title}</h3>
+          <p class="phrases"><Phrases text={t.home.scan.body} /></p>
+          <div class="home__art">
+            <Phone shot={scanShot} alt={t.home.scan.alt} />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="trust" aria-labelledby="trust-title">
+      <div class="section-head">
+        <h2 id="trust-title"><Chunks parts={t.trust.title} lang={lang} /></h2>
+      </div>
+      <ul class="trust__list">
+        {t.trust.items.map(([emoji, title, body]) => (
+          <li data-reveal>
+            <span class="trust__emoji" aria-hidden="true">{emoji}</span>
+            <h3>{title}</h3>
+            <p class="phrases"><Phrases text={body} /></p>
+          </li>
+        ))}
+      </ul>
+      <p class="trust__link"><a href={sitePath(`${prefix}/privacy/`)}>{t.trust.link} <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <h2 id="faq-title">{t.faq.title}</h2>
+      </div>
+      <div class="faq__list">
+        {t.faq.items.map(([question, answer]) => (
+          <details>
+            <summary>{question}</summary>
+            <p class="phrases"><Phrases text={answer} /></p>
+          </details>
+        ))}
+      </div>
+      <p class="faq__more"><a href={sitePath(`${prefix}/support/`)}>{t.faq.more} <span aria-hidden="true">→</span></a></p>
+    </section>
+
+    <section class="final" id="get" aria-labelledby="final-title">
+      <img class="final__icon" src={sitePath('/favicon.svg')} alt="" width="96" height="92" />
+      <h2 id="final-title"><Chunks parts={t.final.title} lang={lang} /></h2>
+      <StoreButton lang={lang} final class="pill--large" />
+      <p>{t.ctaNote}</p>
+      <span class="blob blob--yellow" aria-hidden="true"></span>
+      <span class="blob blob--green" aria-hidden="true"></span>
+      <span class="blob blob--coral" aria-hidden="true"></span>
+    </section>
+  </main>
+
+  <footer class="lp-footer">
+    <nav aria-label={lang === 'en' ? 'Footer' : 'フッターナビゲーション'}>
+      <a href={sitePath(`${prefix}/support/`)}>{t.footer.support}</a>
+      <a href={sitePath(`${prefix}/privacy/`)}>{t.footer.privacy}</a>
+      <a href={sitePath(`${prefix}/terms/`)}>{t.footer.terms}</a>
+      <a href={sitePath(`${prefix}/account-deletion/`)}>{t.footer.deletion}</a>
+      <a href={sitePath(lang === 'en' ? '/' : '/en/')} lang={lang === 'en' ? 'ja' : 'en'}>{t.footer.lang}</a>
+    </nav>
+    <p>
+      {operator && <span>{t.footer.operator}: {operator}　</span>}
+      <span>© {new Date().getFullYear()} Compri</span>
+    </p>
+  </footer>
+</div>
+
+<script>
+  import '@/scripts/landing';
+</script>

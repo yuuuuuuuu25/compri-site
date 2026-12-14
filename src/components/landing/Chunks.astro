@@ -1,0 +1,13 @@
+---
+// 見出しを意味の切れ目でだけ折り返す。英語は語の間に空白が要る。
+interface Props {
+  parts: readonly string[];
+  lang: 'ja' | 'en';
+}
+
+const { parts, lang } = Astro.props;
+---
+
+{parts.map((part, index) => (
+  <Fragment>{index > 0 && lang === 'en' ? ' ' : ''}<span class="chunk">{part}</span></Fragment>
+))}

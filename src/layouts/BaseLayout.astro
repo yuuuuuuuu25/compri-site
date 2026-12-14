@@ -11,6 +11,8 @@ interface Props {
   hasAlternate?: boolean;
   noIndex?: boolean;
   referrerPolicy?: string;
+  /** 配布用のトップページ。サポート用の見出しと下部を出さない。 */
+  landing?: boolean;
 }
 
 const {
@@ -20,9 +22,10 @@ const {
   hasAlternate = true,
   noIndex = false,
   referrerPolicy = 'strict-origin-when-cross-origin',
+  landing = false,
 } = Astro.props;
 const isEnglish = lang === 'en';
-const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
+const pageTitle = landing || title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
 const operator = siteConfig.tradeName || siteConfig.operatorName;
 const currentPath = Astro.url.pathname;
 const baseURL = import.meta.env.BASE_URL;
@@ -68,7 +71,7 @@ const languageHref = isEnglish ? sitePath('/') : sitePath('/en/');
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} class={landing ? 'lp' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -80,11 +83,25 @@ const languageHref = isEnglish ? sitePath('/') : sitePath('/en/');
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={landing ? 'summary_large_image' : 'summary'} />
+    {landing && (
+      <>
+        <meta property="og:image" content={absoluteSiteURL('/og.png')} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:image" content={absoluteSiteURL('/og.png')} />
+      </>
+    )}
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)" />
+    {landing ? (
+      <meta name="theme-color" content="#3659d9" />
+    ) : (
+      <>
+        <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#111215" media="(prefers-color-scheme: dark)" />
+      </>
+    )}
     {(siteConfig.draft || noIndex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
     <link rel="canonical" href={canonicalURL} />
@@ -100,61 +117,65 @@ const languageHref = isEnglish ? sitePath('/') : sitePath('/en/');
   </head>
   <body>
     <a class="skip-link" href="#main-content">{isEnglish ? 'Skip to content' : '本文へ移動'}</a>
-    <div class="site-shell">
-      <header class="site-header">
-        <a class="brand" href={sitePath(isEnglish ? '/en/' : '/')} aria-label={isEnglish ? 'Compri support home' : 'Compri サポート ホーム'}>
-          <img class="brand__mark" src={sitePath('/favicon.svg')} alt="" width="34" height="34" />
-          <span class="brand__text">
-            <strong>Compri</strong>
-            <small>{isEnglish ? 'Support' : 'サポート'}</small>
-          </span>
-        </a>
-        <nav class="site-nav" aria-label={isEnglish ? 'Main navigation' : 'メインナビゲーション'}>
-          {navItems.map((item) => {
-            const resolvedHref = sitePath(item.href);
-            const itemPath = item.href === '/' ? import.meta.env.BASE_URL : resolvedHref;
-            const isHome = item.href === '/' || item.href === '/en/';
-            const isCurrent = isHome
-              ? currentPath === itemPath
-              : currentPath.startsWith(resolvedHref);
-
-            return (
-              <a href={resolvedHref} aria-current={isCurrent ? 'page' : undefined}>
-                {item.label}
-              </a>
-            );
-          })}
-          <a class="language-switch" href={languageHref} lang={isEnglish ? 'ja' : 'en'}>
-            {isEnglish ? '日本語' : 'EN'}
+    {landing ? (
+      <slot />
+    ) : (
+      <div class="site-shell">
+        <header class="site-header">
+          <a class="brand" href={sitePath(isEnglish ? '/en/' : '/')} aria-label={isEnglish ? 'Compri support home' : 'Compri サポート ホーム'}>
+            <img class="brand__mark" src={sitePath('/favicon.svg')} alt="" width="34" height="34" />
+            <span class="brand__text">
+              <strong>Compri</strong>
+              <small>{isEnglish ? 'Support' : 'サポート'}</small>
+            </span>
           </a>
-        </nav>
-      </header>
+          <nav class="site-nav" aria-label={isEnglish ? 'Main navigation' : 'メインナビゲーション'}>
+            {navItems.map((item) => {
+              const resolvedHref = sitePath(item.href);
+              const itemPath = item.href === '/' ? import.meta.env.BASE_URL : resolvedHref;
+              const isHome = item.href === '/' || item.href === '/en/';
+              const isCurrent = isHome
+                ? currentPath === itemPath
+                : currentPath.startsWith(resolvedHref);
 
-      <DraftNotice lang={lang} />
+              return (
+                <a href={resolvedHref} aria-current={isCurrent ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              );
+            })}
+            <a class="language-switch" href={languageHref} lang={isEnglish ? 'ja' : 'en'}>
+              {isEnglish ? '日本語' : 'EN'}
+            </a>
+          </nav>
+        </header>
 
-      <main id="main-content">
-        <slot />
-      </main>
+        <DraftNotice lang={lang} />
 
-      <footer class="site-footer">
-        <div>
-          <a class="brand brand--footer" href={sitePath(isEnglish ? '/en/' : '/')}>
-            <img class="brand__mark" src={sitePath('/favicon.svg')} alt="" width="30" height="30" />
-            <span class="brand__text"><strong>Compri</strong></span>
-          </a>
-          <p>{isEnglish ? 'Make everyday shopping clearer through your own records.' : '毎日の買い物を、記録から少しわかりやすく。'}</p>
-        </div>
-        <nav aria-label="フッターナビゲーション">
-          <a href={sitePath(isEnglish ? '/en/support/' : '/support/')}>{isEnglish ? 'Support' : 'サポート'}</a>
-          <a href={sitePath(isEnglish ? '/en/privacy/' : '/privacy/')}>{isEnglish ? 'Privacy Policy' : 'プライバシーポリシー'}</a>
-          <a href={sitePath(isEnglish ? '/en/terms/' : '/terms/')}>{isEnglish ? 'Terms of Service' : '利用規約'}</a>
-          <a href={sitePath(isEnglish ? '/en/account-deletion/' : '/account-deletion/')}>{isEnglish ? 'Account deletion' : 'アカウント削除'}</a>
-        </nav>
-        <div class="site-footer__meta">
-          <p>{operator ? `${isEnglish ? 'Operator' : '運営者'}: ${operator}` : (isEnglish ? 'Operator details will be finalized before publication' : '運営者情報は公開前に確定します')}</p>
-          <p>© {new Date().getFullYear()} Compri</p>
-        </div>
-      </footer>
-    </div>
+        <main id="main-content">
+          <slot />
+        </main>
+
+        <footer class="site-footer">
+          <div>
+            <a class="brand brand--footer" href={sitePath(isEnglish ? '/en/' : '/')}>
+              <img class="brand__mark" src={sitePath('/favicon.svg')} alt="" width="30" height="30" />
+              <span class="brand__text"><strong>Compri</strong></span>
+            </a>
+            <p>{isEnglish ? 'Make everyday shopping clearer through your own records.' : '毎日の買い物を、記録から少しわかりやすく。'}</p>
+          </div>
+          <nav aria-label="フッターナビゲーション">
+            <a href={sitePath(isEnglish ? '/en/support/' : '/support/')}>{isEnglish ? 'Support' : 'サポート'}</a>
+            <a href={sitePath(isEnglish ? '/en/privacy/' : '/privacy/')}>{isEnglish ? 'Privacy Policy' : 'プライバシーポリシー'}</a>
+            <a href={sitePath(isEnglish ? '/en/terms/' : '/terms/')}>{isEnglish ? 'Terms of Service' : '利用規約'}</a>
+            <a href={sitePath(isEnglish ? '/en/account-deletion/' : '/account-deletion/')}>{isEnglish ? 'Account deletion' : 'アカウント削除'}</a>
+          </nav>
+          <div class="site-footer__meta">
+            <p>{operator ? `${isEnglish ? 'Operator' : '運営者'}: ${operator}` : (isEnglish ? 'Operator details will be finalized before publication' : '運営者情報は公開前に確定します')}</p>
+            <p>© {new Date().getFullYear()} Compri</p>
+          </div>
+        </footer>
+      </div>
+    )}
   </body>
 </html>
