@@ -1,5 +1,6 @@
 // トップページの動き。どれも無くても内容は読める。
 import { compare } from '@/lib/unit-price.js';
+import { setupHangingTags } from './hanging-tags';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -188,6 +189,7 @@ function setupParallax() {
 
 setupNav();
 setupQuiz();
+setupHangingTags();
 setupCalc();
 setupStory();
 setupReveal();

@@ -266,21 +266,50 @@ html.lp body {
   cursor: pointer;
   rotate: -3deg;
   transform-origin: 50% -40px;
-  animation: swing 1.8s ease-in-out .3s;
-  transition: translate .2s ease, background-color .2s ease;
+  transition: background-color .2s ease;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .tag + .tag {
   rotate: 2.6deg;
-  animation-delay: .45s;
-}
-
-.hero[data-state='ask'] .tag:hover {
-  translate: 0 6px;
 }
 
 .tag[aria-disabled='true'] {
   cursor: default;
+}
+
+/* 吊り下げの動き(hanging-tags.ts)が使えるときは、穴を中心に回して、ひもは別に描く。 */
+.shelf.is-physics .tag {
+  transform-origin: 50% 20px;
+  /* 横に払うと値札が動き、縦に払うとページが送られる。 */
+  touch-action: pan-y;
+}
+
+.shelf.is-physics .tag[aria-disabled='true'] {
+  cursor: grab;
+}
+
+.shelf.is-physics .tag.is-held {
+  cursor: grabbing;
+}
+
+.shelf.is-physics .tag::after {
+  display: none;
+}
+
+.shelf__strings {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(255, 255, 255, .8);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
 }
 
 /* ひもと穴 */
@@ -1201,13 +1230,6 @@ html.lp body {
   opacity: 1;
   translate: 0 0;
   transition: opacity .6s ease, translate .6s cubic-bezier(.2, .7, .2, 1);
-}
-
-@keyframes swing {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(2.4deg); }
-  55% { transform: rotate(-1.4deg); }
-  80% { transform: rotate(.6deg); }
 }
 
 @keyframes flip {
