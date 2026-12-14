@@ -12,7 +12,6 @@ export const copy = {
     hero: {
       // {…} は、クイズの組(lib/quiz-rounds.js)の値に置き換える。
       question: [['{low}', '円と', '{high}', '円、'], ['安いのはどっち？']],
-      lead: '同じ{item}。お店がちがうと、量もちがう。',
       hint: '値札をタップして、答え合わせ',
       right: ['正解！', '{win}', '円のほう。'],
       wrong: ['実は、', '{win}', '円のほう。'],
@@ -30,8 +29,8 @@ export const copy = {
       noscript: '答え：100mlあたりでは、238円（1L）が23.80円、228円（900ml）が25.33円です。',
     },
     scatter: {
-      title: [['いつもの品の、'], ['いちばん安い店', 'がわかる。']],
-      lead: ['量がちがっても、同じ単位にそろえて比べる。', 'ふたりで使える、買い物の底値帳です。'],
+      title: [['売り場で、'], ['もう迷わない', '。']],
+      lead: ['いつもの品の、いちばん安い店がわかる。', 'ふたりで使える、買い物の底値帳です。'],
       alt: 'Compriの品目一覧。品目ごとに最安の店と単価が並ぶ。',
       best: '最安',
       chips: [
@@ -117,7 +116,7 @@ export const copy = {
       ],
       more: 'サポートでもっと見る',
     },
-    final: { title: ['次の買い物から、', '迷わない。'] },
+    final: { title: ['次の買い物から、', '始めよう。'] },
     footer: {
       support: 'サポート',
       privacy: 'プライバシーポリシー',
@@ -140,7 +139,6 @@ export const copy = {
     ctaNote: 'iPhone (iOS 17 or later) · No sign-up needed',
     hero: {
       question: [['¥', '{low}', ' or ¥', '{high}', ':'], ['which is cheaper?']],
-      lead: 'Same {item}. Different store, different size.',
       hint: 'Tap a price tag to find out',
       right: ['Right! It’s ¥', '{win}', '.'],
       wrong: ['Actually, it’s ¥', '{win}', '.'],
@@ -157,8 +155,8 @@ export const copy = {
       noscript: 'Answer: ¥238 for 1L is ¥23.80 per 100ml; ¥228 for 900ml is ¥25.33 per 100ml.',
     },
     scatter: {
-      title: [['For everything you buy,'], ['see the cheapest store', '.']],
-      lead: ['Different sizes, compared in the same unit.', 'A price book you can share with one other person.'],
+      title: [['Shop without'], ['second-guessing', '.']],
+      lead: ['See the cheapest store for everything you buy.', 'A price book you can share with one other person.'],
       alt: 'The Compri item list (Japanese interface), showing the cheapest store and unit price for each item.',
       best: 'best',
       chips: [

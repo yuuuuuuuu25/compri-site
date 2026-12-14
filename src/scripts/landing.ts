@@ -40,7 +40,7 @@ function setupQuiz() {
     if (rounds.length < 2) return;
     current = (current + 1) % rounds.length;
     const round = rounds[current];
-    for (const name of ['low', 'high', 'win', 'lead']) fill(quiz, name, round[name]);
+    for (const name of ['low', 'high', 'win']) fill(quiz, name, round[name]);
     // 「|」は折り返してよい位置(Phrases.astro と同じ)。
     const after = round.after
       .split('|')

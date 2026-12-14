@@ -80,7 +80,6 @@ const rounds = QUIZ_ROUNDS.map((round) => {
     low: String(Math.min(...prices)),
     high: String(Math.max(...prices)),
     win: round.tags[winIndex].price,
-    lead: t.hero.lead.replace('{item}', item),
     after: (smallWins ? t.hero.afterSmall : t.hero.after[0])
       .replace('{gap}', String(Math.abs(prices[0] - prices[1])))
       .replace('{item}', item)
@@ -140,7 +139,6 @@ const storyShots = [addShot, detailShot, shareShot];
           ))}
         </h1>
         <p class="hero__lead">
-          <span class="when-ask" data-slot="lead">{first.lead}</span>
           <span class="when-answered">
             <span class="line phrases" data-slot="after"><Phrases text={first.after} /></span>
             <span class="line phrases"><Phrases text={t.hero.after[1]} /></span>
