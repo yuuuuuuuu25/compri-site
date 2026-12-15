@@ -12,6 +12,7 @@ interface Props {
   hasAlternate?: boolean;
   noIndex?: boolean;
   referrerPolicy?: string;
+  scriptsDisabled?: boolean;
   /** 配布用のトップページ。サポート用の見出しと下部を出さない。 */
   landing?: boolean;
 }
@@ -23,6 +24,7 @@ const {
   hasAlternate = true,
   noIndex = false,
   referrerPolicy = 'strict-origin-when-cross-origin',
+  scriptsDisabled = false,
   landing = false,
 } = Astro.props;
 const isEnglish = lang === 'en';
@@ -84,6 +86,7 @@ const shareImage = classic
 <html lang={lang} class={landing ? 'lp' : docShell ? 'lp doc' : undefined}>
   <head>
     <meta charset="UTF-8" />
+    {scriptsDisabled && <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'" />}
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta name="referrer" content={referrerPolicy} />
@@ -112,7 +115,9 @@ const shareImage = classic
       </>
     )}
     {(siteConfig.draft || noIndex) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={sitePath('/favicon.ico')} sizes="32x32" />
     <link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={sitePath('/apple-touch-icon.png')} />
     {!classic && <link rel="canonical" href={canonicalURL} />}
     {hasAlternate && (
       <>
@@ -121,7 +126,7 @@ const shareImage = classic
         <link rel="alternate" hreflang="x-default" href={absoluteSiteURL(japaneseRoute)} />
       </>
     )}
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    {!scriptsDisabled && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <title>{pageTitle}</title>
   </head>
   <body>
