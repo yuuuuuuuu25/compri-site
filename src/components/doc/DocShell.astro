@@ -5,6 +5,7 @@ import '@fontsource/line-seed-jp/700.css';
 import '@fontsource/line-seed-jp/800.css';
 import '@/styles/landing.css';
 import '@/styles/pages.css';
+import DocScript from '@/components/doc/DocScript.astro';
 import DraftNotice from '@/components/DraftNotice.astro';
 import Hop from '@/components/landing/Hop.astro';
 import SiteFooter from '@/components/landing/SiteFooter.astro';
@@ -13,9 +14,11 @@ import { sitePath } from '@/lib/paths';
 
 interface Props {
   lang: 'ja' | 'en';
+  /** 招待ページはスクリプトを禁じているので、動きを付けずに出す。 */
+  scripts?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, scripts = true } = Astro.props;
 const isEnglish = lang === 'en';
 const prefix = isEnglish ? '/en' : '';
 const home = sitePath(`${prefix}/`);
@@ -52,6 +55,4 @@ const items = [
   <SiteFooter lang={lang} />
 </div>
 
-<script>
-  import '@/scripts/doc';
-</script>
+{scripts && <DocScript />}

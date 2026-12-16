@@ -1,72 +1,99 @@
 ---
+import StoreButton from '@/components/landing/StoreButton.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { sitePath } from '@/lib/paths';
+
+// 値札の下のバーコード(飾り)。トップの値札と同じ作り方にする。
+let barsWidth = 0;
+const bars: { x: number; width: number; height: number }[] = [];
+for (let i = 0; i < 46; i++) {
+  const width = [1, 1, 2, 1, 3, 1, 2][(i * 5 + 2 + (i % 4)) % 7];
+  const guard = i < 2 || i > 43 || i === 22 || i === 23;
+  if (i % 2 === 0) bars.push({ x: barsWidth, width, height: guard ? 30 : 26 });
+  barsWidth += width;
+}
 ---
 
 <BaseLayout
   title="共有への招待"
-  description="Compriアプリで共有への招待を開くための案内です。"
+  description="Compriの共有への招待です。アプリで同じリンクを開くと参加できます。"
   hasAlternate={false}
   noIndex={true}
   referrerPolicy="no-referrer"
+  scriptsDisabled={true}
 >
-  <section class="invite-page" aria-labelledby="invite-title">
+  <header class="page-header invite-hero">
     <p class="eyebrow">Compriの共有</p>
-    <h1 id="invite-title">招待が届いています</h1>
-    <p>Compriアプリをインストール済みの場合は、招待を受け取ったメッセージに戻り、リンクをタップしてください。</p>
-    <p>アプリをこれからインストールする場合も、インストール後に同じ招待リンクをもう一度タップしてください。招待は発行から7日間有効で、1回だけ使えます。</p>
-    <button type="button" id="copy-invite-link">招待リンクをコピー</button>
-    <p id="copy-status" role="status" aria-live="polite"></p>
+    <h1><span class="chunk">招待が</span><span class="chunk">届いています</span></h1>
+    <p class="page-header__lead"><span class="chunk">参加すると、品目と値段の記録を、</span><span class="chunk">招待した人といっしょに使えます。</span></p>
+    <div class="invite-shelf" role="img" aria-label="招待状。発行から7日間有効で、1人だけ参加できます。">
+      <span class="shelf__rail"></span>
+      <span class="tag invite-tag">
+        <span class="tag__shop"><span>Compri</span><span>招待状</span></span>
+        <span class="tag__item">🧺 共有に参加</span>
+        <span class="tag__front">
+          <span class="tag__price"><span class="num">7</span><b>日間有効</b></span>
+          <span class="tag__foot">
+            <svg class="tag__bars" viewBox={`0 0 ${barsWidth} 30`} preserveAspectRatio="none" aria-hidden="true">
+              {bars.map((bar) => <rect x={bar.x} width={bar.width} height={bar.height} />)}
+            </svg>
+            <span class="tag__code">1人だけ参加できます</span>
+          </span>
+        </span>
+      </span>
+    </div>
+    <span class="blob blob--yellow" aria-hidden="true"></span>
+    <span class="blob blob--green" aria-hidden="true"></span>
+    <span class="blob blob--coral" aria-hidden="true"></span>
+  </header>
+
+  <section class="doc-band" aria-labelledby="steps-title">
+    <div class="section-head">
+      <p class="kicker">参加のしかた</p>
+      <h2 id="steps-title"><span class="chunk">3つのステップで</span><span class="chunk">参加できます</span></h2>
+    </div>
+    <ol class="doc-cards">
+      <li><span class="doc-cards__no">1</span><p>App Storeから<strong>Compri</strong>を入れます。入っていれば、次へ進みます。</p></li>
+      <li><span class="doc-cards__no">2</span><p>招待が届いたメッセージに戻り、<strong>同じリンクをもう一度タップ</strong>します。アプリが開きます。</p></li>
+      <li><span class="doc-cards__no">3</span><p>確認の画面で<strong>参加する</strong>を押します。</p></li>
+    </ol>
+  </section>
+
+  <section class="doc-band doc-band--tint" aria-labelledby="paste-title">
+    <div class="section-head">
+      <p class="kicker">アプリが開かないとき</p>
+      <h2 id="paste-title"><span class="chunk">リンクを貼り付けても</span><span class="chunk">参加できます</span></h2>
+      <p class="section-head__lead">LINEなどのアプリの中でリンクを開くと、Compriが入っていても、このページが出ることがあります。</p>
+    </div>
+    <ol class="doc-cards">
+      <li><span class="doc-cards__no">1</span><p>届いたメッセージで、招待のリンクを<strong>コピー</strong>します。</p></li>
+      <li><span class="doc-cards__no">2</span><p>Compriの一覧で、右上の<strong>人のアイコン</strong>をタップします。</p></li>
+      <li><span class="doc-cards__no">3</span><p><strong>共有に参加</strong>の欄に貼り付けて、<strong>参加する</strong>を押します。</p></li>
+    </ol>
+  </section>
+
+  <section class="doc-band" aria-labelledby="notes-title">
+    <div class="section-head">
+      <p class="kicker">招待について</p>
+      <h2 id="notes-title">参加する前に</h2>
+    </div>
+    <div class="doc-column">
+      <ul>
+        <li>招待は、発行から7日間有効です。参加できるのは1人だけです。</li>
+        <li>期限が切れたときや、すでに使われたときは、招待した人に新しいリンクを送ってもらってください。</li>
+        <li>参加すると、それまでの自分の記録は、共有しているあいだ表示されません。共有から抜けると元に戻ります。</li>
+        <li>このリンクは、ほかの人に転送しないでください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="final doc-final" aria-labelledby="get-title">
+    <img class="final__icon" src={sitePath('/brand/app-icon.svg')} alt="" draggable="false" width="96" height="96" />
+    <h2 id="get-title"><span class="chunk">まずは、</span><span class="chunk">Compriを入れる</span></h2>
+    <StoreButton lang="ja" final class="pill--large" />
+    <p><span class="chunk">入れたら、もう一度</span><span class="chunk">招待のリンクをタップしてください。</span></p>
+    <span class="blob blob--yellow" aria-hidden="true"></span>
+    <span class="blob blob--green" aria-hidden="true"></span>
+    <span class="blob blob--coral" aria-hidden="true"></span>
   </section>
 </BaseLayout>
-
-<script>
-  const button = document.querySelector<HTMLButtonElement>('#copy-invite-link');
-  const status = document.querySelector<HTMLElement>('#copy-status');
-  button?.addEventListener('click', async () => {
-    if (!status) return;
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      status.textContent = '招待リンクをコピーしました。';
-    } catch {
-      status.textContent = 'コピーできませんでした。受信したメッセージからリンクを共有してください。';
-    }
-  });
-</script>
-
-<style>
-  .invite-page {
-    max-width: 42rem;
-    padding: clamp(3rem, 10vw, 7rem) 0;
-  }
-
-  h1 {
-    margin: .5rem 0 1.5rem;
-    font-size: clamp(2rem, 6vw, 3.5rem);
-  }
-
-  p {
-    line-height: 1.8;
-  }
-
-  button {
-    margin-top: 1.5rem;
-    min-height: 44px;
-    padding: .8rem 1.3rem;
-    border: 0;
-    border-radius: .8rem;
-    background: var(--accent);
-    color: white;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  button:focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  #copy-status {
-    min-height: 1.8em;
-  }
-</style>

@@ -40,6 +40,10 @@ if (!invitePage.includes('<meta name="robots" content="noindex, nofollow"')) {
 if (!invitePage.includes('<meta name="referrer" content="no-referrer"')) {
   fail('/invite/: missing no-referrer policy');
 }
+if (!invitePage.includes('http-equiv="Content-Security-Policy" content="default-src \'none\';')
+  || /<script\b/i.test(invitePage)) {
+  fail('/invite/: executable scripts must be absent and blocked by the page policy');
+}
 
 const associationFile = readOptional(path.join(dist, '.well-known', 'apple-app-site-association'));
 try {
