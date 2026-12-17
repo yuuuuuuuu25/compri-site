@@ -16,14 +16,14 @@
 | Purchases | いいえ | — | — | いいえ | 現在は課金実装なし。マネタイズ追加時に再評価する。 |
 | Location | いいえ | — | — | いいえ | 位置情報APIの利用なし。店舗名は利用者入力のOther User Content。 |
 | Contacts | いいえ | — | — | いいえ | 連絡先アクセスなし。 |
-| Identifiers / Device ID | いいえ | — | — | いいえ | 広告IDや端末IDの取得実装なし。User IDは上記で別途申告する。 |
+| Identifiers / Device ID | はい | はい | App Functionality | いいえ | 通知を許可した端末のAPNsトークンを利用者IDに結び付け、共有への参加通知の配送先として使用する。 |
 | Usage Data | いいえ | — | — | いいえ | Analytics SDKや行動分析の実装なし。 |
 | Diagnostics | いいえ | — | — | いいえ | クラッシュ解析・診断SDKの実装なし。AppleがOS/App Store運営者として独自に扱う情報はCompriによる収集とは分けて考える。 |
 
 ## 実装との対応
 
 - `Compri/Compri/PrivacyInfo.xcprivacy`
-  - User ID / Email Address / Name / Other User Content
+  - User ID / Email Address / Name / Other User Content / Device ID
   - linked = true
   - purpose = App Functionality
   - tracking = false

@@ -11,7 +11,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const prefix = lang === 'en' ? '/en' : '';
-const operator = siteConfig.tradeName || siteConfig.operatorName;
+const operator = siteConfig.tradeName || (lang === 'en' ? siteConfig.operatorNameEn : siteConfig.operatorName);
 ---
 
 <footer class="lp-footer">

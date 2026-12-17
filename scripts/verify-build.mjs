@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dist = path.resolve('dist');
+const revisionDate = fs.readFileSync(path.resolve('src/config/site.ts'), 'utf8').match(/lastUpdatedISO: '([^']+)'/)?.[1];
 const basePath = normalizeBase(process.env.BASE_PATH ?? '/');
 const siteURL = process.env.SITE_URL ?? 'http://localhost:4321';
 const expectedPages = [
@@ -97,7 +98,7 @@ const privacyPairs = [
 for (const [ja, en] of privacyPairs) {
   for (const route of [ja, en]) {
     const html = htmlByRoute.get(route) ?? '';
-    if (!html.includes('datetime="2026-10-22"')) fail(`${route}: missing document revision date`);
+    if (!revisionDate || !html.includes(`datetime="${revisionDate}"`)) fail(`${route}: missing document revision date`);
     if (!html.includes('class="draft-notice"')) fail(`${route}: missing draft disclosure`);
   }
 }

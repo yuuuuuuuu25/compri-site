@@ -12,7 +12,7 @@ const { lang = 'ja' } = Astro.props;
   <aside class="draft-notice" aria-label={lang === 'en' ? 'Publication status' : '公開状態'}>
     <span class="draft-notice__label">{lang === 'en' ? 'Publication draft' : '公開準備中'}</span>
     <span>{lang === 'en'
-      ? 'This is not the final public version. Operator and contact details are still pending.'
-      : '正式な運営者情報と連絡先を確定するまで、公開用の最終版ではありません。'}</span>
+      ? 'This is not the final public version. The content will be finalized before release.'
+      : '公開用の最終版ではありません。リリースまでに内容を最終確認します。'}</span>
   </aside>
 )}

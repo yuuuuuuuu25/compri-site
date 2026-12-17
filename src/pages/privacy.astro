@@ -32,13 +32,13 @@ const sections = [
     <article class="legal-content">
       <div class="pending-box">
         <strong>公開前ドラフト</strong>
-        <p>運営者の正式表記、問い合わせ先、対象年齢、国外利用に関する方針は未確定です。専門家確認とApp Store Connectの最終照合も未実施です。</p>
+        <p>専門家による確認と、App Store Connectの最終照合は未実施です。</p>
       </div>
 
       <section id="overview">
         <h2>1. 基本方針</h2>
         <p>Compriは、品物の価格を記録し、店舗間の比較や共有を行うiOSアプリです。本ポリシーは、Compriにおける利用者情報の取扱いを説明するものです。</p>
-        <p>現在の運営者は個人です。正式な氏名または将来の屋号を含む表示は、公開前に確定します。</p>
+        <p>Compriは、個人の{siteConfig.operatorName}が運営しています。運営者の住所は、求めに応じて遅滞なくお知らせします。</p>
       </section>
 
       <section id="data">
@@ -56,6 +56,7 @@ const sections = [
           <li>Supabase Authが発行する利用者識別子</li>
           <li>匿名認証のセッション情報</li>
           <li>Appleでサインインを利用した場合に認証処理で扱うAppleの利用者識別子、IDトークン、認証コード</li>
+          <li>通知を許可した場合、共有への参加を通知するためにアカウントに紐づけるAPNs端末トークン</li>
         </ul>
         <div class="fact-box">
           <strong>氏名・メールアドレスのscopeは要求していません</strong>
@@ -119,8 +120,8 @@ const sections = [
         <h3>削除完了receipt</h3>
         <p>削除完了の確認のため、生の利用者IDではなくハッシュ化した識別値を含むreceiptを保持します。30日を超えたreceiptは削除完了判定に使いません。</p>
         <div class="pending-box">
-          <strong>現在の物理削除タイミング</strong>
-          <p>30日経過時に自動実行するCronはなく、次回の削除状態確認時に期限切れreceiptを削除するopportunistic cleanupです。この保持・削除設計が法務上および説明上適切か、公開前に確認します。</p>
+          <strong>物理削除のタイミング</strong>
+          <p>期限切れの削除確認記録は削除状態の確認時に消去します。毎時の定期削除も準備しており、公開前に本番での稼働を確認します。</p>
         </div>
       </section>
 

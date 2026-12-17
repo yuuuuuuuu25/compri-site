@@ -4,18 +4,17 @@ export const siteConfig = {
   description: '価格比較アプリ Compri の公式サポート・法務サイトです。',
   language: 'ja',
   draft: true,
-  lastUpdated: '2026年10月22日',
-  lastUpdatedISO: '2026-10-22',
-  lastUpdatedEn: 'October 22, 2026',
-  operatorName: '',
+  lastUpdated: '2026年12月17日',
+  lastUpdatedISO: '2026-12-17',
+  lastUpdatedEn: 'December 17, 2026',
+  operatorName: '三浦 悠雅',
+  // 英語のページに出す運営者名。
+  operatorNameEn: 'Yuga Miura',
   tradeName: '',
-  supportEmail: '',
+  supportEmail: 'compri.support@gmail.com',
   publicSiteUrl: 'https://compri.jp',
   // 公開したらアプリのURLを入れる。トップのボタンが「App Storeで入手」に切り替わる。
   appStoreUrl: '',
-  minimumAge: '',
-  governingLaw: '',
-  jurisdiction: '',
 } as const;
 
 export const unresolvedItems = [
