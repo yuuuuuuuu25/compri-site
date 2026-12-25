@@ -29,6 +29,7 @@ export const copy = {
       best: '最安',
       noscript: '答え：100mlあたりでは、238円（1L）が23.80円、228円（900ml）が25.33円です。',
     },
+    name: { title: 'Compriは、compare（くらべる）とprice（値段）を合わせた名前です。' },
     scatter: {
       title: [['売り場で、'], ['もう迷わない', '。']],
       lead: ['いつもの品の、いちばん安い店がわかる。', 'ふたりで使える、買い物の底値帳です。'],
@@ -156,6 +157,7 @@ export const copy = {
       best: 'Best',
       noscript: 'Answer: ¥238 for 1L is ¥23.80 per 100ml; ¥228 for 900ml is ¥25.33 per 100ml.',
     },
+    name: { title: 'The name Compri comes from “compare” and “price”.' },
     scatter: {
       title: [['Shop without'], ['second-guessing', '.']],
       lead: ['See the cheapest store for everything you buy.', 'A price book you can share with one other person.'],

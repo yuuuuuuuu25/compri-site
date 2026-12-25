@@ -1484,6 +1484,47 @@ a:focus-visible > .hop [style] {
   box-shadow: 0 0 18px rgba(8, 16, 70, .3), 0 18px 36px -12px rgba(8, 16, 70, .6);
 }
 
+/* 名前の由来の動き(name.ts)は、アイコンの場所に重ねる。レイアウトの大きさは変えない。 */
+.name-icon {
+  position: relative;
+  z-index: 2;
+  width: 96px;
+  height: 96px;
+}
+
+.name-icon .final__icon {
+  display: block;
+}
+
+/* 値札がアイコンになる間の影。name.ts が形と濃さを合わせて、.final__icon の影につなぐ。 */
+.name-icon__shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 96px;
+  display: none;
+}
+
+.name-icon.is-playing .name-icon__shadow {
+  display: block;
+}
+
+.name-icon__anim {
+  position: absolute;
+  top: 0;
+  left: -106px;
+  overflow: visible;
+  display: none;
+}
+
+.name-icon.is-playing .final__icon {
+  visibility: hidden;
+}
+
+.name-icon.is-playing .name-icon__anim {
+  display: block;
+}
+
 .lp .final h2 {
   position: relative;
   z-index: 2;

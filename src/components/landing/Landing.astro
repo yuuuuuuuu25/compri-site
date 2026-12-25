@@ -21,6 +21,7 @@ import { QUIZ_ROUNDS } from '@/lib/quiz-rounds.js';
 import { UNITS, compare } from '@/lib/unit-price.js';
 import Chunks from './Chunks.astro';
 import Hop from './Hop.astro';
+import NameIcon from './NameIcon.astro';
 import Phone from './Phone.astro';
 import Phrases from './Phrases.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -383,7 +384,7 @@ const storyShots = [addShot, detailShot, shareShot];
     </section>
 
     <section class="final" id="get" aria-labelledby="final-title">
-      <img class="final__icon" src={sitePath('/brand/app-icon.svg')} alt="" draggable="false" width="96" height="96" />
+      <NameIcon title={t.name.title} />
       <h2 id="final-title"><Chunks parts={t.final.title} lang={lang} /></h2>
       <StoreButton lang={lang} final class="pill--large" />
       <p>{t.ctaNote}</p>

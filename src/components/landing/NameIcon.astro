@@ -1,0 +1,65 @@
+---
+// 最後の区画のアプリのアイコン。画面に入ると、compare と price の値札が
+// 「Compri」になり、そのままアイコンになる(scripts/name.ts)。
+// 動きを減らす設定や JavaScript がないときは、アイコンだけを出す。
+import { sitePath } from '@/lib/paths';
+import { GLYPHS, MARK_TRANSFORM, TAG } from '@/lib/name-layout';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+// バーコード(飾り)。
+const bars = Array.from({ length: 6 }, (_, i) => [[0, 1], [3, 1.6], [6, 0.8]].map(([x, width]) => ({ x: i * 9 + x, width }))).flat();
+// ロゴにない文字も、ロゴと同じ太さと丸みで描く。
+const bowl = (cx: number) => `M${cx - 20} 48.4a20 19.1 0 1 0 40 0a20 19.1 0 1 0-40 0`;
+const letterC = (cx: number) => `M${cx + 15.3} 36.1A20 19.1 0 1 0 ${cx + 15.3} 60.7`;
+const letterE = (cx: number) => `M${cx - 20} 48.4H${cx + 20}A20 19.1 0 1 0 ${cx + 15.3} 60.7`;
+---
+
+<div class="name-icon" data-name>
+  <img class="final__icon" src={sitePath('/brand/app-icon.svg')} alt="" draggable="false" width="96" height="96" />
+  <span class="name-icon__shadow" data-shadow></span>
+  <svg class="name-icon__anim" viewBox={`${TAG.leftX} 0 308 96`} width="308" height="96" aria-hidden="true">
+    {(['left', 'right'] as const).map((side) => (
+      <g data-tag={side}>
+        <rect data-paper y="0" width={TAG.width} height={TAG.height} rx="18" fill="#fff" />
+        <circle data-hole cy="14" r="4.5" fill="var(--blue)" />
+        <g data-bars fill="#18191d">
+          {bars.map((bar) => <rect x={bar.x} width={bar.width} height="10" />)}
+        </g>
+      </g>
+    ))}
+
+    <g transform={MARK_TRANSFORM}>
+      <g data-mark opacity="0">
+        <g data-part="round" fill="var(--yellow)"><circle cx="76" cy="108" r="27" /></g>
+        <g data-part="carton" fill="var(--green)"><rect x="111" y="47" width="40" height="102" rx="11" transform="rotate(-11 131 98)" /></g>
+        <g data-part="box" fill="var(--coral)"><rect x="163" y="83" width="44" height="64" rx="13" transform="rotate(12 185 115)" /></g>
+        <g data-part="basket" fill="#fff">
+          <path fill-rule="evenodd" d="M42 148H214L194 215Q191 230 176 230H80Q65 230 62 215Z M93 169a5 5 0 0 1 5 5v26a5 5 0 0 1-10 0v-26a5 5 0 0 1 5-5Z M128 169a5 5 0 0 1 5 5v30a5 5 0 0 1-10 0v-30a5 5 0 0 1 5-5Z M163 169a5 5 0 0 1 5 5v26a5 5 0 0 1-10 0v-26a5 5 0 0 1 5-5Z" />
+          <rect x="30" y="133" width="196" height="19" rx="9.5" />
+        </g>
+      </g>
+    </g>
+
+    <g data-word="left" fill="#18191d">
+      <path d={GLYPHS.C} /><path d={GLYPHS.o} /><path d={GLYPHS.m} /><path d={GLYPHS.p} />
+      <g data-spare>
+        <path d={bowl(293)} fill="none" stroke="#18191d" stroke-width="12" />
+        <rect x="307" y="24.6" width="12" height="48" />
+        <path d={GLYPHS.r} transform="translate(60 0)" />
+        <path d={letterE(381)} fill="none" stroke="#18191d" stroke-width="12" />
+      </g>
+    </g>
+    <g data-word="right" fill="#18191d">
+      <path d={GLYPHS.p} /><path d={GLYPHS.r} /><path d={GLYPHS.i} />
+      <g data-spare fill="none" stroke="#18191d" stroke-width="12">
+        <path d={letterC(344)} />
+        <path d={letterE(395)} />
+      </g>
+    </g>
+  </svg>
+  <p class="visually-hidden">{title}</p>
+</div>

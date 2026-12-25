@@ -1,6 +1,7 @@
 // トップページの動き。どれも無くても内容は読める。
 import { compare } from '@/lib/unit-price.js';
 import { setupHangingTags } from './hanging-tags';
+import { setupName } from './name';
 import { setupSelects } from './select';
 import { setupFaq, setupNav } from './shared';
 
@@ -194,3 +195,4 @@ setupStory();
 setupFaq();
 setupReveal();
 setupParallax();
+setupName();
