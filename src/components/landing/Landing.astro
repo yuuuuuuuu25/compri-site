@@ -359,7 +359,7 @@ const storyShots = [addShot, detailShot, shareShot];
         {t.trust.items.map(([emoji, title, body]) => (
           <li data-reveal>
             <span class="trust__emoji" aria-hidden="true">{emoji}</span>
-            <h3>{title}</h3>
+            <h3 class="phrases"><Phrases text={title} /></h3>
             <p class="phrases"><Phrases text={body} /></p>
           </li>
         ))}

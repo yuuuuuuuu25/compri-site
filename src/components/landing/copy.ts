@@ -8,7 +8,7 @@ export const copy = {
     },
     nav: { how: 'つかい方', calc: '単価くらべ', faq: 'よくある質問' },
     cta: { soon: 'App Storeで近日公開', get: 'App Storeで入手', navSoon: 'App Storeで近日公開', navGet: 'App Storeで入手', how: '使い方を見る' },
-    ctaNote: 'iPhone（iOS 17以降）・登録せずに始められる',
+    ctaNote: 'iPhone（iOS 17以降）',
     hero: {
       // {…} は、クイズの組(lib/quiz-rounds.js)の値に置き換える。
       question: [['{low}', '円と', '{high}', '円'], ['お得なのはどっち？']],
@@ -99,10 +99,10 @@ export const copy = {
     trust: {
       title: ['気軽に始めて、', 'やめるときも簡単。'],
       items: [
-        ['🚪', '登録せずに始められる', '名前も|メールアドレスも|入れずに使えます。|機種変更に|備えるなら、|あとからAppleと|連携できます。'],
-        ['🚫', '広告と追跡はなし', '広告の表示や|行動の追跡は|していません。'],
-        ['📷', '写真は送らない', '値札の写真は|iPhoneの中で|読み取ります。|画像そのものは|送信しません。'],
-        ['🗑️', 'アプリから削除できる', 'アカウントと|データは|設定画面から|削除できます。'],
+        ['🚪', '登録不要', '名前も|メールアドレスも|不要です。|Appleと連携すれば、|機種変更しても|データを|引き継げます。'],
+        ['🚫', '広告と|トラッキングは|なし', '広告の表示も、|トラッキングも|していません。'],
+        ['📷', '写真は|どこにも|送りません', '値札の文字は、|iPhoneの中で|読み取ります。'],
+        ['🗑️', '設定画面から|いつでも|削除できます', 'アカウントと|データを、|問い合わせなしで|消せます。'],
       ],
       link: 'データの取扱いを見る',
     },
@@ -115,9 +115,9 @@ export const copy = {
         ['ふたりで使うには？', '共有画面から|招待リンクを|送ります。|リンクは|7日間有効で、|1回だけ|使えます。'],
         ['電波がなくても使えますか？', '記録の保存には|通信が必要です。|失敗したときは|入力が残るので、|そのまま|再試行できます。'],
       ],
-      more: 'サポートでもっと見る',
+      more: '詳しく見る',
     },
-    final: { title: ['次の買い物から、', '始めよう。'] },
+    final: { title: ['今日の買い物から', '比べよう。'] },
     footer: {
       support: 'サポート',
       privacy: 'プライバシーポリシー',
@@ -137,7 +137,7 @@ export const copy = {
     },
     nav: { how: 'How it works', calc: 'Calculator', faq: 'FAQ' },
     cta: { soon: 'Coming soon to the App Store', get: 'Get it on the App Store', navSoon: 'Coming soon', navGet: 'Get the app', how: 'See how it works' },
-    ctaNote: 'iPhone (iOS 17 or later) · No sign-up needed',
+    ctaNote: 'iPhone (iOS 17 or later)',
     hero: {
       question: [['¥', '{low}', ' or ¥', '{high}', ':'], ['which is the better deal?']],
       hint: 'Tap a price tag to find out',
@@ -226,10 +226,10 @@ export const copy = {
     trust: {
       title: ['Easy to start,', 'easy to leave.'],
       items: [
-        ['🚪', 'No sign-up needed', 'No name or email required. You can link Sign in with Apple later for when you change phones.'],
-        ['🚫', 'No ads, no tracking', 'Compri shows no ads and does not track your activity.'],
-        ['📷', 'Photos stay on your iPhone', 'Price tag photos are read on the device. The image itself is not uploaded.'],
-        ['🗑️', 'Delete from the app', 'You can delete your account and data from Settings.'],
+        ['🚪', 'No sign-up needed', 'No name or email needed. Link Sign in with Apple to keep your data when you change phones.'],
+        ['🚫', 'No ads, no tracking', 'Compri shows no ads and does no tracking.'],
+        ['📷', 'Photos are never sent anywhere', 'Price tag text is read on your iPhone.'],
+        ['🗑️', 'Delete anytime in Settings', 'Delete your account and data without contacting us.'],
       ],
       link: 'Read how data is handled',
     },
@@ -243,9 +243,9 @@ export const copy = {
         ['How do two people share?', 'Send an invitation link from the sharing screen. It is valid for 7 days and can be used once.'],
         ['Does it work offline?', 'Saving needs a connection. If it fails, your input stays so you can retry.'],
       ],
-      more: 'More in Support',
+      more: 'Learn more',
     },
-    final: { title: ['Know before', 'your next shop.'] },
+    final: { title: ['Start comparing', 'today.'] },
     footer: {
       support: 'Support',
       privacy: 'Privacy Policy',
